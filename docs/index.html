@@ -62,6 +62,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .day{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
 .day span{display:block;width:45%;border-radius:2px 2px 0 0;min-height:2px}
 .day .f{background:var(--foreign)} .day .i{background:var(--inst)}
+.day span.neg{opacity:.3;background-image:repeating-linear-gradient(45deg,transparent 0 3px,var(--card) 3px 5px)}
 .vol{grid-column:1 / -1;font-size:13px;color:var(--sub)}
 .vol b{color:var(--ink);font-weight:700}
 .detail{display:none;border-top:1px solid var(--line);padding:12px 16px 14px;font-size:14px;line-height:1.6}
@@ -93,7 +94,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
   <div class="legend">
     <span><i style="background:var(--foreign)"></i>외국인 순매수</span>
     <span><i style="background:var(--inst)"></i>기관 순매수</span>
-    <span>최근 5거래일</span>
+    <span>최근 5거래일 (흐린 줄무늬 = 순매도)</span>
   </div>
   <div class="chips" role="group" aria-label="시장 선택">
     <button type="button" data-m="전체" aria-pressed="true">전체</button>
@@ -162,11 +163,11 @@ function render(){
   var list = document.getElementById("list"); list.innerHTML = "";
   DATA.items.forEach(function(s){var r=score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
   DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
-    var max = Math.max.apply(null, s.f.concat(s.i));
+    var max = Math.max.apply(null, s.f.concat(s.i).map(Math.abs)) || 1;
     var cls = s.chg>=0 ? "up" : "down";
     var sign = s.chg>=0 ? "+" : "";
     var bars = s.f.map(function(v,k){
-      return '<div class="day"><span class="f" style="height:'+Math.max(4,v/max*100)+'%"></span><span class="i" style="height:'+Math.max(4,s.i[k]/max*100)+'%"></span></div>';
+      return '<div class="day"><span class="f'+(v<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(v)/max*100)+'%"></span><span class="i'+(s.i[k]<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(s.i[k])/max*100)+'%"></span></div>';
     }).join("");
     var rows = s.f.map(function(v,k){
       return '<tr><td>'+(k+1)+'일 전</td><td>'+fmt(v)+'</td><td>'+fmt(s.i[k])+'</td></tr>';
