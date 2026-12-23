@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오늘의 수급 종목 5</title>
+<meta name="claude:search" content="기관과 외국인이 최근 며칠간 사들이고 거래량이 늘어난 코스피·코스닥 종목을 하루 5개씩 보여주는 아이폰용 주식 검색기 화면 미리보기입니다. 종목 카드를 누르면 5일간 수급 막대와 선정 이유가 펼쳐집니다. 지금은 가상의 샘플 데이터로 동작합니다. 다른 이름: 주식 스크리너, 수급 추천 앱.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef1f4; --card:#ffffff; --ink:#14202b; --sub:#66727f; --line:#dde3e9;
+  --up:#d6333b; --down:#2f6fdb; --foreign:#14202b; --inst:#c8902b; --chip:#e1e7ec;
+  --warn-bg:#fff4d6; --warn-ink:#6b4a00;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#10161c; --card:#19222b; --ink:#e8eef3; --sub:#93a1ae; --line:#2a3642;
+    --up:#ff6b72; --down:#6ea1ff; --foreign:#e8eef3; --inst:#e0ac4a; --chip:#25313d;
+    --warn-bg:#3a2f12; --warn-ink:#f2d58a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#10161c; --card:#19222b; --ink:#e8eef3; --sub:#93a1ae; --line:#2a3642;
+  --up:#ff6b72; --down:#6ea1ff; --foreign:#e8eef3; --inst:#e0ac4a; --chip:#25313d;
+  --warn-bg:#3a2f12; --warn-ink:#f2d58a;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;
+  -webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:4px 0 2px}
+.date{color:var(--sub);font-size:14px;margin:0 0 14px}
+.warn{background:var(--warn-bg);color:var(--warn-ink);font-size:13px;line-height:1.5;
+  padding:10px 12px;border-radius:8px;margin:0 0 16px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:0 0 12px;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chips{display:flex;gap:8px;margin:0 0 14px}
+.chips button{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--chip);
+  border:0;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--down);outline-offset:2px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.head{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:4px 12px;
+  width:100%;padding:14px 16px;cursor:pointer}
+.head:focus-visible{outline:3px solid var(--down);outline-offset:-3px}
+.name{font-size:18px;font-weight:700;letter-spacing:-.02em}
+.meta{font-size:12px;color:var(--sub);margin-top:2px}
+.price{text-align:right;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.chg{text-align:right;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)}
+.bars{grid-column:1 / -1;display:flex;align-items:flex-end;gap:6px;height:44px;margin-top:8px}
+.day{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
+.day span{display:block;width:45%;border-radius:2px 2px 0 0;min-height:2px}
+.day .f{background:var(--foreign)} .day .i{background:var(--inst)}
+.vol{grid-column:1 / -1;font-size:13px;color:var(--sub)}
+.vol b{color:var(--ink);font-weight:700}
+.detail{display:none;border-top:1px solid var(--line);padding:12px 16px 14px;font-size:14px;line-height:1.6}
+.item.open .detail{display:block}
+.detail table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;margin-top:8px}
+.detail th,.detail td{padding:5px 0;text-align:right;border-bottom:1px solid var(--line)}
+.detail th:first-child,.detail td:first-child{text-align:left}
+.detail th{font-weight:500;color:var(--sub)}
+.inds{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ind{font-size:12px;font-weight:500;background:var(--chip);border-radius:6px;padding:4px 8px}
+.ind.hot{background:var(--warn-bg);color:var(--warn-ink)}
+.guide{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.6}
+.score{grid-column:1 / -1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.score b{font-size:16px;font-weight:900}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px}
+.tag.good{background:var(--ink);color:var(--bg)}
+.tag.mid{background:var(--chip);color:var(--ink)}
+.tag.low{background:var(--warn-bg);color:var(--warn-ink)}
+.sbar{flex-basis:100%;height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.foot{font-size:12px;color:var(--sub);line-height:1.6;margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>오늘의 수급 종목 5</h1>
+  <p class="date" id="date"></p>
+  <p class="warn" id="warn" hidden>지금 보이는 종목과 숫자는 화면을 확인하기 위한 가상의 샘플입니다. 실제 시세가 아닙니다.</p>
+  <div class="legend">
+    <span><i style="background:var(--foreign)"></i>외국인 순매수</span>
+    <span><i style="background:var(--inst)"></i>기관 순매수</span>
+    <span>최근 5거래일</span>
+  </div>
+  <div class="chips" role="group" aria-label="시장 선택">
+    <button type="button" data-m="전체" aria-pressed="true">전체</button>
+    <button type="button" data-m="코스피" aria-pressed="false">코스피</button>
+    <button type="button" data-m="코스닥" aria-pressed="false">코스닥</button>
+  </div>
+  <ol id="list"></ol>
+  <p class="foot">선정 기준: 최근 5거래일 외국인과 기관의 누적 순매수가 모두 플러스, 오늘 거래량이 20일 평균의 1.5배 이상, 종가가 20일선 위, RSI 50~75, MACD 상승. 지표가 과열이면 표시만 하고 순위에서 뒤로 밉니다. 거래대금이 적은 종목과 관리종목은 제외합니다. 매수 신호 점수는 수급, 거래량, RSI, MACD, 볼린저밴드, 이동평균선을 100점 만점으로 합친 값이고(80점 이상 좋음, 60~79점 보통, 60점 미만 관망), 오를 확률이 아닙니다. 지표가 좋아 보여도 시장 전체가 급락하면 소용이 없습니다. 종목을 고르는 참고용 도구이며 수익을 보장하지 않습니다.</p>
+</main>
+<script>
+// 나중에 실제 데이터로 이 DATA만 교체하면 됩니다. (순매수 단위: 억원)
+var SAMPLE = {
+  date: "2026-12-21",
+  items: [
+    {name:"한빛반도체", code:"000001", market:"코스피", price:84200, chg:3.2, volx:2.4,
+      f:[120,210,180,350,420], i:[60,90,140,200,260], rsi:64, macd:"골든크로스", bb:78, ma:"정배열",
+      why:"외국인·기관이 5일 연속 동반 순매수했고, 오늘 거래량이 평균의 2.4배로 늘었습니다."},
+    {name:"새론바이오", code:"000002", market:"코스닥", price:31450, chg:5.8, volx:3.1,
+      f:[20,45,60,95,130], i:[35,50,40,110,150], rsi:71, macd:"상승", bb:92, ma:"정배열",
+      why:"기관 매수가 먼저 붙고 외국인이 뒤따랐습니다. 거래량이 평균의 3.1배입니다."},
+    {name:"대양전력", code:"000003", market:"코스피", price:52900, chg:1.4, volx:1.8,
+      f:[80,60,110,140,90], i:[70,120,95,160,180], rsi:58, macd:"상승", bb:61, ma:"정배열",
+      why:"완만한 상승 속에 기관 순매수가 4일째 커지고 있습니다."},
+    {name:"모아로보틱스", code:"000004", market:"코스닥", price:18720, chg:2.9, volx:2.2,
+      f:[15,30,25,70,85], i:[10,20,35,40,75], rsi:55, macd:"골든크로스", bb:68, ma:"20일선 돌파",
+      why:"20일선을 넘어선 날부터 외국인·기관 순매수가 함께 늘었습니다."},
+    {name:"청솔화학", code:"000005", market:"코스피", price:127500, chg:-0.6, volx:1.6,
+      f:[150,90,130,100,170], i:[110,140,80,120,95], rsi:49, macd:"약화", bb:47, ma:"정배열",
+      why:"오늘은 소폭 하락했지만 5일 누적 수급이 모두 순매수입니다."}
+  ]
+};
+var market = "전체";
+function fmt(n){return n.toLocaleString("ko-KR")}
+function sum(a){return a.reduce(function(x,y){return x+y},0)}
+function score(s){
+  var n=0,pos=[],neg=[];
+  var fs=sum(s.f), is=sum(s.i);
+  var allBuy = s.f.every(function(v){return v>0}) && s.i.every(function(v){return v>0});
+  if(fs>0&&is>0){n+=25;pos.push('외국인과 기관이 함께 사고 있음')}else{neg.push('외국인·기관 수급이 한쪽에 치우침')}
+  if(allBuy){n+=10;pos.push('5일 내내 순매수')}
+  if(s.volx>=2){n+=15;pos.push('거래량이 크게 늘었음')}else if(s.volx>=1.5){n+=10;pos.push('거래량이 늘었음')}else{neg.push('거래량 증가가 약함')}
+  if(s.rsi>=70){n+=5;neg.push('RSI가 높아 단기 과열')}
+  else if(s.rsi>=62){n+=14;pos.push('RSI가 강세 구간')}
+  else if(s.rsi>=50){n+=20;pos.push('RSI가 과열 없이 힘을 받는 구간')}
+  else if(s.rsi>=40){n+=8}
+  else{neg.push('RSI가 약함')}
+  if(s.macd==='골든크로스'){n+=15;pos.push('MACD가 상승 전환')}else if(s.macd==='상승'){n+=12;pos.push('MACD 상승 유지')}else{n+=3;neg.push('MACD 상승 힘이 약해지는 중')}
+  if(s.bb>90){n+=2;neg.push('볼린저 상단에 붙어 있어 되돌림 가능')}else if(s.bb>80){n+=6}else{n+=10;pos.push('볼린저 상단까지 여유가 있음')}
+  if(s.ma==='정배열'||s.ma==='20일선 돌파'){n+=5;pos.push('이동평균선이 상승 흐름')}
+  n=Math.min(95,n);
+  return {n:n,label:n>=80?'신호 좋음':n>=60?'보통':'관망',pos:pos,neg:neg};
+}
+function inds(s){
+  var hot = s.rsi>=70, cold = s.rsi<=30;
+  var r = 'RSI '+s.rsi+(hot?' 과열':cold?' 침체':'');
+  var b = s.bb>=90 ? ' 상단 근접' : '';
+  return '<div class="inds">'+
+    '<span class="ind'+(hot?' hot':'')+'">'+r+'</span>'+
+    '<span class="ind">MACD '+s.macd+'</span>'+
+    '<span class="ind'+(s.bb>=90?' hot':'')+'">볼린저 '+s.bb+'%'+b+'</span>'+
+    '<span class="ind">이평선 '+s.ma+'</span></div>';
+}
+function render(){
+  var d = DATA.date.split("-");
+  document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준";
+  var list = document.getElementById("list"); list.innerHTML = "";
+  DATA.items.forEach(function(s){var r=score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
+  DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
+    var max = Math.max.apply(null, s.f.concat(s.i));
+    var cls = s.chg>=0 ? "up" : "down";
+    var sign = s.chg>=0 ? "+" : "";
+    var bars = s.f.map(function(v,k){
+      return '<div class="day"><span class="f" style="height:'+Math.max(4,v/max*100)+'%"></span><span class="i" style="height:'+Math.max(4,s.i[k]/max*100)+'%"></span></div>';
+    }).join("");
+    var rows = s.f.map(function(v,k){
+      return '<tr><td>'+(k+1)+'일 전</td><td>'+fmt(v)+'</td><td>'+fmt(s.i[k])+'</td></tr>';
+    }).reverse().join("");
+    var li = document.createElement("li");
+    li.className = "item";
+    li.innerHTML =
+      '<button type="button" class="head" aria-expanded="false">'+
+        '<div><div class="name">'+(idx+1)+'. '+s.name+'</div><div class="meta">'+s.market+' '+s.code+'</div></div>'+
+        '<div><div class="price">'+fmt(s.price)+'원</div><div class="chg '+cls+'">'+sign+s.chg.toFixed(1)+'%</div></div>'+
+        '<div class="bars" aria-hidden="true">'+bars+'</div>'+
+        '<div class="vol">거래량 평균 대비 <b>'+s.volx.toFixed(1)+'배</b></div>'+inds(s)+
+        '<div class="score"><b>매수 신호 '+s.score+'점</b><span class="tag '+(s.score>=80?'good':s.score>=60?'mid':'low')+'">'+s.label+'</span><div class="sbar"><i style="width:'+s.score+'%"></i></div></div>'+
+      '</button>'+
+      '<div class="detail"><div>'+s.why+'</div><p class="guide"><b>좋은 점</b> '+s.pos.join(', ')+'<br><b>조심할 점</b> '+(s.neg.length?s.neg.join(', '):'특별히 없음')+'</p>'+
+        '<p class="guide">RSI는 70 이상이면 단기 과열, 30 이하면 침체로 봅니다. 볼린저 %는 100에 가까울수록 밴드 상단에 붙어 있다는 뜻이고, MACD 골든크로스는 상승 전환 신호입니다.</p>'+
+        '<table><thead><tr><th>날짜(억원)</th><th>외국인</th><th>기관</th></tr></thead><tbody>'+rows+
+        '<tr><td><b>5일 합계</b></td><td><b>'+fmt(sum(s.f))+'</b></td><td><b>'+fmt(sum(s.i))+'</b></td></tr></tbody></table></div>';
+    var btn = li.querySelector(".head");
+    btn.addEventListener("click", function(){
+      var open = li.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    list.appendChild(li);
+  });
+  if(!list.children.length){list.innerHTML='<li class="foot">오늘은 조건에 맞는 종목이 없습니다.</li>';}
+}
+document.querySelectorAll(".chips button").forEach(function(b){
+  b.addEventListener("click", function(){
+    market = b.getAttribute("data-m");
+    document.querySelectorAll(".chips button").forEach(function(x){
+      x.setAttribute("aria-pressed", x===b ? "true" : "false");
+    });
+    render();
+  });
+});
+var DATA = SAMPLE;
+function start(d){
+  DATA = d;
+  document.getElementById("warn").hidden = !d.sample;
+  render();
+}
+fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+  .then(function(r){ if(!r.ok) throw new Error("no data"); return r.json(); })
+  .then(function(d){ start(d); })
+  .catch(function(){ SAMPLE.sample = true; start(SAMPLE); });
+</script>
+</body>
+</html>

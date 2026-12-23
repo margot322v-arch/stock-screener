@@ -1,0 +1,425 @@
+"""매일 장 마감 후 외국인·기관 수급 + 거래량 + 보조지표로 종목 5개를 뽑아 docs/data.json 에 저장합니다.
+
+- 한국투자증권 Open API 의 시세 조회 기능만 사용합니다. 주문 기능은 없습니다.
+- 앱키/앱시크릿은 환경변수 KIS_APP_KEY, KIS_APP_SECRET 에서만 읽습니다.
+"""
+import os
+import sys
+import json
+import time
+import datetime as dt
+
+import requests
+
+BASE = "https://openapi.koreainvestment.com:9443"
+APP_KEY = os.environ.get("KIS_APP_KEY", "").strip()
+APP_SECRET = os.environ.get("KIS_APP_SECRET", "").strip()
+OUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs", "data.json")
+
+SESSION = requests.Session()
+TOKEN = ""
+
+
+def log(*args):
+    print(*args, flush=True)
+
+
+# ---------------------------------------------------------------- API 호출
+def get_token():
+    r = SESSION.post(
+        BASE + "/oauth2/tokenP",
+        json={"grant_type": "client_credentials", "appkey": APP_KEY, "appsecret": APP_SECRET},
+        timeout=20,
+    )
+    if r.status_code != 200:
+        log("토큰 발급 실패. HTTP", r.status_code)
+        try:
+            j = r.json()
+            log("메시지:", j.get("error_code"), j.get("error_description") or j.get("msg1"))
+        except Exception:
+            pass
+        sys.exit(1)
+    return r.json()["access_token"]
+
+
+def call(path, tr_id, params, retries=4):
+    headers = {
+        "content-type": "application/json; charset=utf-8",
+        "authorization": "Bearer " + TOKEN,
+        "appkey": APP_KEY,
+        "appsecret": APP_SECRET,
+        "tr_id": tr_id,
+        "custtype": "P",
+    }
+    for n in range(retries):
+        time.sleep(0.12)  # 초당 호출 제한을 넘지 않도록 천천히 호출
+        try:
+            r = SESSION.get(BASE + path, headers=headers, params=params, timeout=20)
+        except requests.RequestException as e:
+            log("네트워크 오류:", type(e).__name__)
+            time.sleep(1 + n)
+            continue
+        if r.status_code != 200:
+            log("HTTP", r.status_code, tr_id)
+            time.sleep(1 + n)
+            continue
+        j = r.json()
+        if j.get("rt_cd") == "0":
+            return j
+        log("API 응답 오류:", tr_id, j.get("msg_cd"), j.get("msg1"))
+        if j.get("msg_cd") == "EGW00201":  # 초당 거래건수 초과
+            time.sleep(1.2)
+            continue
+        return None
+    return None
+
+
+# ---------------------------------------------------------------- 후보 종목 모으기
+def volume_rank(mkt, kind):
+    # kind: "1" 거래증가율, "3" 거래금액순
+    j = call(
+        "/uapi/domestic-stock/v1/quotations/volume-rank",
+        "FHPST01710000",
+        {
+            "FID_COND_MRKT_DIV_CODE": "J",
+            "FID_COND_SCR_DIV_CODE": "20171",
+            "FID_INPUT_ISCD": mkt,
+            "FID_DIV_CLS_CODE": "0",
+            "FID_BLNG_CLS_CODE": kind,
+            "FID_TRGT_CLS_CODE": "111111111",
+            # 투자위험/경고/주의, 관리종목, 정리매매, 불성실공시, 우선주, 거래정지, ETF, ETN 제외, SPAC 제외
+            "FID_TRGT_EXLS_CLS_CODE": "1111111101",
+            "FID_INPUT_PRICE_1": "0",
+            "FID_INPUT_PRICE_2": "0",
+            "FID_VOL_CNT": "0",
+            "FID_INPUT_DATE_1": "0",
+        },
+    )
+    return (j or {}).get("output", []) or []
+
+
+def foreign_inst_rank(mkt, who):
+    # who: "1" 외국인, "2" 기관계. 금액 기준 순매수 상위
+    j = call(
+        "/uapi/domestic-stock/v1/quotations/foreign-institution-total",
+        "FHPTJ04400000",
+        {
+            "FID_COND_MRKT_DIV_CODE": "V",
+            "FID_COND_SCR_DIV_CODE": "16449",
+            "FID_INPUT_ISCD": mkt,
+            "FID_DIV_CLS_CODE": "1",
+            "FID_RANK_SORT_CLS_CODE": "0",
+            "FID_ETC_CLS_CODE": who,
+        },
+    )
+    return (j or {}).get("output", []) or []
+
+
+def collect_candidates():
+    cands = {}
+    for mkt, mname in (("0001", "코스피"), ("1001", "코스닥")):
+        batches = [volume_rank(mkt, "1"), volume_rank(mkt, "3"), foreign_inst_rank(mkt, "1"), foreign_inst_rank(mkt, "2")]
+        for rows in batches:
+            for row in rows:
+                code = (row.get("mksc_shrn_iscd") or "").strip()
+                if len(code) == 6 and code not in cands:
+                    cands[code] = {"name": row.get("hts_kor_isnm", code), "market": mname}
+    return cands
+
+
+# ---------------------------------------------------------------- 종목별 데이터
+def fetch_investor(code):
+    j = call(
+        "/uapi/domestic-stock/v1/quotations/inquire-investor",
+        "FHKST01010900",
+        {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code},
+    )
+    return (j or {}).get("output", []) or []
+
+
+def fetch_chart(code, today):
+    start = (today - dt.timedelta(days=170)).strftime("%Y%m%d")
+    end = today.strftime("%Y%m%d")
+    j = call(
+        "/uapi/domestic-stock/v1/quotations/inquire-daily-itemchartprice",
+        "FHKST03010100",
+        {
+            "FID_COND_MRKT_DIV_CODE": "J",
+            "FID_INPUT_ISCD": code,
+            "FID_INPUT_DATE_1": start,
+            "FID_INPUT_DATE_2": end,
+            "FID_PERIOD_DIV_CODE": "D",
+            "FID_ORG_ADJ_PRC": "0",
+        },
+    )
+    if not j:
+        return {}, []
+    return j.get("output1", {}) or {}, j.get("output2", []) or []
+
+
+# ---------------------------------------------------------------- 보조지표 계산
+def to_num(x):
+    try:
+        return float(str(x).replace(",", ""))
+    except Exception:
+        return 0.0
+
+
+def sma(vals, n):
+    if len(vals) < n:
+        return None
+    return sum(vals[-n:]) / n
+
+
+def ema_series(vals, n):
+    k = 2.0 / (n + 1)
+    out = [vals[0]]
+    for v in vals[1:]:
+        out.append(v * k + out[-1] * (1 - k))
+    return out
+
+
+def rsi14(closes, n=14):
+    if len(closes) < n + 1:
+        return None
+    gains, losses = [], []
+    for i in range(1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        gains.append(max(d, 0.0))
+        losses.append(max(-d, 0.0))
+    ag = sum(gains[:n]) / n
+    al = sum(losses[:n]) / n
+    for i in range(n, len(gains)):
+        ag = (ag * (n - 1) + gains[i]) / n
+        al = (al * (n - 1) + losses[i]) / n
+    if al == 0:
+        return 100.0
+    rs = ag / al
+    return 100.0 - 100.0 / (1.0 + rs)
+
+
+def macd_state(closes):
+    if len(closes) < 35:
+        return None
+    e12 = ema_series(closes, 12)
+    e26 = ema_series(closes, 26)
+    macd = [a - b for a, b in zip(e12, e26)]
+    sig = ema_series(macd, 9)
+    hist = [m - s for m, s in zip(macd, sig)]
+    if hist[-1] > 0:
+        # 최근 3거래일 안에 음수에서 양수로 바뀌었으면 골든크로스
+        if any(h <= 0 for h in hist[-4:-1]):
+            return "골든크로스"
+        if hist[-1] >= hist[-2]:
+            return "상승"
+        return "약화"
+    return "약화"
+
+
+def bollinger_pct(closes, n=20):
+    if len(closes) < n:
+        return None
+    w = closes[-n:]
+    m = sum(w) / n
+    sd = (sum((x - m) ** 2 for x in w) / n) ** 0.5
+    if sd == 0:
+        return 50.0
+    upper, lower = m + 2 * sd, m - 2 * sd
+    pct = (closes[-1] - lower) / (upper - lower) * 100.0
+    return max(0.0, min(100.0, pct))
+
+
+def ma_state(closes):
+    ma20 = sma(closes, 20)
+    if ma20 is None:
+        return None
+    ma60 = sma(closes, 60)
+    price = closes[-1]
+    if price > ma20 and ma60 is not None and ma20 > ma60:
+        return "정배열"
+    # 최근 3거래일 안에 20일선 아래에서 위로 올라왔는지
+    for k in (1, 2, 3):
+        prev = closes[:-k]
+        m = sma(prev, 20)
+        if m is not None and prev[-1] < m and price > ma20:
+            return "20일선 돌파"
+    if price > ma20:
+        return "20일선 위"
+    return "20일선 아래"
+
+
+# ---------------------------------------------------------------- 점수 (화면 코드와 같은 기준)
+def score(s):
+    n = 0
+    fs, is_ = sum(s["f"]), sum(s["i"])
+    all_buy = all(v > 0 for v in s["f"]) and all(v > 0 for v in s["i"])
+    if fs > 0 and is_ > 0:
+        n += 25
+    if all_buy:
+        n += 10
+    if s["volx"] >= 2:
+        n += 15
+    elif s["volx"] >= 1.5:
+        n += 10
+    rsi = s["rsi"]
+    if rsi >= 70:
+        n += 5
+    elif rsi >= 62:
+        n += 14
+    elif rsi >= 50:
+        n += 20
+    elif rsi >= 40:
+        n += 8
+    if s["macd"] == "골든크로스":
+        n += 15
+    elif s["macd"] == "상승":
+        n += 12
+    else:
+        n += 3
+    if s["bb"] > 90:
+        n += 2
+    elif s["bb"] > 80:
+        n += 6
+    else:
+        n += 10
+    if s["ma"] in ("정배열", "20일선 돌파"):
+        n += 5
+    return min(95, n)
+
+
+def analyze(code, meta, inv_rows, out1, chart_rows):
+    """조건을 통과하면 종목 정보를 dict 로, 아니면 (None, 이유) 를 돌려줍니다."""
+    inv = sorted(
+        [r for r in inv_rows if r.get("stck_bsop_date")],
+        key=lambda r: r["stck_bsop_date"],
+        reverse=True,
+    )
+    if len(inv) < 5:
+        return None, "수급 데이터 부족"
+    inv5 = inv[:5][::-1]  # 오래된 날 -> 최근 날
+    asof = inv[0]["stck_bsop_date"]
+    # 거래대금(백만원) -> 억원
+    f = [round(to_num(r.get("frgn_ntby_tr_pbmn")) / 100.0) for r in inv5]
+    i = [round(to_num(r.get("orgn_ntby_tr_pbmn")) / 100.0) for r in inv5]
+
+    rows = sorted(
+        [r for r in chart_rows if r.get("stck_bsop_date") and r["stck_bsop_date"] <= asof and to_num(r.get("stck_clpr")) > 0],
+        key=lambda r: r["stck_bsop_date"],
+    )
+    if len(rows) < 35:
+        return None, "가격 데이터 부족"
+    closes = [to_num(r["stck_clpr"]) for r in rows]
+    vols = [to_num(r.get("acml_vol")) for r in rows]
+    vals = [to_num(r.get("acml_tr_pbmn")) for r in rows]
+
+    avg_vol20 = sum(vols[-21:-1]) / 20.0
+    if avg_vol20 <= 0:
+        return None, "거래량 없음"
+    volx = vols[-1] / avg_vol20
+    avg_val20 = sum(vals[-20:]) / 20.0
+    rsi = rsi14(closes)
+    macd = macd_state(closes)
+    bb = bollinger_pct(closes)
+    ma = ma_state(closes)
+    if None in (rsi, macd, bb, ma):
+        return None, "지표 계산 불가"
+
+    # ---- 통과 조건 ----
+    if sum(f) <= 0 or sum(i) <= 0:
+        return None, "수급 조건 미달"
+    if volx < 1.5:
+        return None, "거래량 조건 미달"
+    if ma == "20일선 아래":
+        return None, "20일선 아래"
+    if avg_val20 < 5e9:  # 20일 평균 거래대금 50억원 미만 제외
+        return None, "거래대금 부족"
+    if rsi >= 80:
+        return None, "RSI 과열"
+
+    chg = (closes[-1] / closes[-2] - 1) * 100.0
+    item = {
+        "name": (out1.get("hts_kor_isnm") or meta["name"]),
+        "code": code,
+        "market": meta["market"],
+        "price": int(closes[-1]),
+        "chg": round(chg, 1),
+        "volx": round(volx, 1),
+        "f": f,
+        "i": i,
+        "rsi": int(round(rsi)),
+        "macd": macd,
+        "bb": int(round(bb)),
+        "ma": ma,
+    }
+    item["score"] = score(item)
+    item["why"] = make_why(item)
+    item["asof"] = asof
+    return item, ""
+
+
+def make_why(s):
+    parts = []
+    if all(v > 0 for v in s["f"]) and all(v > 0 for v in s["i"]):
+        parts.append("외국인·기관이 5일 연속 동반 순매수했고")
+    else:
+        parts.append("외국인·기관의 5일 누적 수급이 모두 순매수이고")
+    parts.append("오늘 거래량이 20일 평균의 %.1f배입니다." % s["volx"])
+    return " ".join(parts)
+
+
+# ---------------------------------------------------------------- 실행
+def main():
+    global TOKEN
+    if not APP_KEY or not APP_SECRET:
+        log("KIS_APP_KEY / KIS_APP_SECRET 이 설정되어 있지 않습니다. Secrets 이름을 확인해 주세요.")
+        sys.exit(1)
+    TOKEN = get_token()
+    log("토큰 발급 완료")
+
+    kst_now = dt.datetime.utcnow() + dt.timedelta(hours=9)
+    today = kst_now.date()
+
+    cands = collect_candidates()
+    log("후보 종목 수:", len(cands))
+    if not cands:
+        log("후보를 가져오지 못했습니다. 기존 data.json 을 유지합니다.")
+        sys.exit(1)
+
+    passed, reasons = [], {}
+    for n, (code, meta) in enumerate(cands.items(), 1):
+        inv = fetch_investor(code)
+        if not inv:
+            reasons["수급 조회 실패"] = reasons.get("수급 조회 실패", 0) + 1
+            continue
+        out1, rows = fetch_chart(code, today)
+        if not rows:
+            reasons["가격 조회 실패"] = reasons.get("가격 조회 실패", 0) + 1
+            continue
+        item, why = analyze(code, meta, inv, out1, rows)
+        if item:
+            passed.append(item)
+        else:
+            reasons[why] = reasons.get(why, 0) + 1
+        if n % 20 == 0:
+            log("진행", n, "/", len(cands))
+
+    log("통과 종목 수:", len(passed))
+    log("탈락 사유:", json.dumps(reasons, ensure_ascii=False))
+
+    passed.sort(key=lambda s: (-s["score"], -s["volx"]))
+    top = passed[:5]
+    asof = max((s["asof"] for s in top), default=None)
+    out = {
+        "sample": False,
+        "date": "%s-%s-%s" % (asof[:4], asof[4:6], asof[6:]) if asof else today.isoformat(),
+        "generated_at": kst_now.strftime("%Y-%m-%d %H:%M"),
+        "items": [{k: v for k, v in s.items() if k not in ("asof",)} for s in top],
+    }
+    os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+    with open(OUT_PATH, "w", encoding="utf-8") as fp:
+        json.dump(out, fp, ensure_ascii=False, indent=1)
+    log("docs/data.json 저장 완료:", [s["name"] for s in top])
+
+
+if __name__ == "__main__":
+    main()
