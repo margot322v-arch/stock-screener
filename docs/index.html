@@ -90,6 +90,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 <main>
   <h1>오늘의 수급 종목 5</h1>
   <p class="date" id="date"></p>
+  <p class="date" id="live" style="margin-top:-10px" hidden></p>
   <p class="warn" id="warn" hidden>지금 보이는 종목과 숫자는 화면을 확인하기 위한 가상의 샘플입니다. 실제 시세가 아닙니다.</p>
   <div class="legend">
     <span><i style="background:var(--foreign)"></i>외국인 순매수</span>
@@ -127,6 +128,14 @@ var SAMPLE = {
   ]
 };
 var market = "전체";
+var LIVE = null;
+var LIVE_URL = "https://raw.githubusercontent.com/margot322v-arch/stock-screener/live/live.json";
+function loadLive(){
+  fetch(LIVE_URL + "?t=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no live"); return r.json(); })
+    .then(function(l){ LIVE = l; render(); })
+    .catch(function(){});
+}
 function fmt(n){return n.toLocaleString("ko-KR")}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function score(s){
@@ -160,12 +169,17 @@ function inds(s){
 function render(){
   var d = DATA.date.split("-");
   document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준";
+  var lp = document.getElementById("live");
+  if(LIVE && LIVE.updated){ lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준 (몇 분 늦을 수 있음)"; lp.hidden = false; }
   var list = document.getElementById("list"); list.innerHTML = "";
   DATA.items.forEach(function(s){var r=score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
   DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
     var max = Math.max.apply(null, s.f.concat(s.i).map(Math.abs)) || 1;
-    var cls = s.chg>=0 ? "up" : "down";
-    var sign = s.chg>=0 ? "+" : "";
+    var lv = (LIVE && LIVE.items) ? LIVE.items[s.code] : null;
+    var pr = lv ? lv.price : s.price, cg = lv ? lv.chg : s.chg;
+    var cls = cg>=0 ? "up" : "down";
+    var sign = cg>=0 ? "+" : "";
+    var volTxt = (lv && lv.volx!=null) ? "오늘 누적 거래량 평균 대비 <b>"+lv.volx.toFixed(1)+"배</b> · 선정 시점 <b>"+s.volx.toFixed(1)+"배</b>" : "거래량 평균 대비 <b>"+s.volx.toFixed(1)+"배</b>";
     var bars = s.f.map(function(v,k){
       return '<div class="day"><span class="f'+(v<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(v)/max*100)+'%"></span><span class="i'+(s.i[k]<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(s.i[k])/max*100)+'%"></span></div>';
     }).join("");
@@ -177,9 +191,9 @@ function render(){
     li.innerHTML =
       '<button type="button" class="head" aria-expanded="false">'+
         '<div><div class="name">'+(idx+1)+'. '+s.name+'</div><div class="meta">'+s.market+' '+s.code+'</div></div>'+
-        '<div><div class="price">'+fmt(s.price)+'원</div><div class="chg '+cls+'">'+sign+s.chg.toFixed(1)+'%</div></div>'+
+        '<div><div class="price">'+fmt(pr)+'원</div><div class="chg '+cls+'">'+sign+cg.toFixed(1)+'%</div></div>'+
         '<div class="bars" aria-hidden="true">'+bars+'</div>'+
-        '<div class="vol">거래량 평균 대비 <b>'+s.volx.toFixed(1)+'배</b></div>'+inds(s)+
+        '<div class="vol">'+volTxt+'</div>'+inds(s)+
         '<div class="score"><b>매수 신호 '+s.score+'점</b><span class="tag '+(s.score>=80?'good':s.score>=60?'mid':'low')+'">'+s.label+'</span><div class="sbar"><i style="width:'+s.score+'%"></i></div></div>'+
       '</button>'+
       '<div class="detail"><div>'+s.why+'</div><p class="guide"><b>좋은 점</b> '+s.pos.join(', ')+'<br><b>조심할 점</b> '+(s.neg.length?s.neg.join(', '):'특별히 없음')+'</p>'+
@@ -209,6 +223,7 @@ function start(d){
   DATA = d;
   document.getElementById("warn").hidden = !d.sample;
   render();
+  if(!d.sample) loadLive();
 }
 fetch("data.json?t=" + Date.now(), {cache:"no-store"})
   .then(function(r){ if(!r.ok) throw new Error("no data"); return r.json(); })
