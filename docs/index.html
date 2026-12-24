@@ -92,6 +92,13 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .news a{color:var(--down);text-decoration:none;font-weight:500;line-height:1.45}
 .news a:hover{text-decoration:underline}
 .news .src{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+#hist{margin-top:22px}
+#hist h2{font-size:18px;font-weight:700;margin:0 0 8px;letter-spacing:-.02em}
+#hist .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#hist table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#hist th,#hist td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+#hist th:first-child,#hist td:first-child{text-align:left}
+#hist th{color:var(--sub);font-weight:500}
 .foot{font-size:12px;color:var(--sub);line-height:1.6;margin-top:20px}
 </style>
 </head>
@@ -112,6 +119,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     <button type="button" data-m="코스닥" aria-pressed="false">코스닥</button>
   </div>
   <ol id="list"></ol>
+  <section id="hist"></section>
   <p class="foot">선정 기준: 최근 5거래일 외국인과 기관의 누적 순매수가 모두 플러스, 오늘 거래량이 20일 평균의 1.5배 이상, 종가가 20일선 위, RSI 50~75, MACD 상승. 지표가 과열이거나 오늘 7% 이상, 5일간 25% 이상 급등한 종목은 점수를 깎아 순위를 뒤로 밉니다. 거래대금이 적은 종목과 관리종목은 제외합니다. 매수 신호 점수는 수급, 거래량, RSI, MACD, 볼린저밴드, 이동평균선을 100점 만점으로 합친 값이고(80점 이상 좋음, 60~79점 보통, 60점 미만 관망), 오를 확률이 아닙니다. 지표가 좋아 보여도 시장 전체가 급락하면 소용이 없습니다. 종목을 고르는 참고용 도구이며 수익을 보장하지 않습니다.</p>
 </main>
 <script>
@@ -147,6 +155,37 @@ function loadLive(){
 }
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u)?esc(u):'#'}
+function fv(v){ if(v>=1e8) return (v/1e8).toFixed(2)+'억주'; if(v>=1e4) return (v/1e4).toLocaleString('ko-KR',{maximumFractionDigits:v>=1e6?0:1})+'만주'; return v.toLocaleString('ko-KR')+'주'; }
+function fm(m){ return m>=10000 ? (m/10000).toFixed(1)+'조' : m.toLocaleString('ko-KR')+'억'; }
+function sg(x){ return (x>=0?'+':'')+x.toFixed(1)+'%'; }
+var HIST = [];
+function loadHist(){
+  fetch('history.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('no hist'); return r.json(); })
+    .then(function(x){ HIST = x; renderHist(); })
+    .catch(function(){});
+}
+function renderHist(){
+  var el = document.getElementById('hist');
+  if(!DATA || DATA.sample){ el.innerHTML = ''; return; }
+  var cur = function(code){
+    if(LIVE && LIVE.hist && LIVE.hist[code] != null) return LIVE.hist[code];
+    if(LIVE && LIVE.items && LIVE.items[code]) return LIVE.items[code].price;
+    return null;
+  };
+  var rows = [], tot = [];
+  HIST.slice(-6).reverse().forEach(function(hh){
+    hh.items.forEach(function(x){
+      var c = cur(x.code), r = (c && x.price) ? (c / x.price - 1) * 100 : null;
+      if(r != null) tot.push(r);
+      rows.push('<tr><td>' + esc(hh.date.slice(5)) + '</td><td style="text-align:left">' + esc(x.name) + '</td><td>' + fmt(x.price) + '</td><td>' + (c ? fmt(c) : '-') + '</td><td class="' + (r == null ? '' : r >= 0 ? 'up' : 'down') + '">' + (r == null ? '-' : sg(r)) + '</td></tr>');
+    });
+  });
+  var avg = tot.length ? sg(tot.reduce(function(a,b){ return a + b; }, 0) / tot.length) : null;
+  el.innerHTML = '<h2>지난 추천 성과</h2>' + (rows.length
+    ? '<div class="wrap"><table><thead><tr><th>선정일</th><th style="text-align:left">종목</th><th>선정가</th><th>현재가</th><th>수익률</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div><p class="guide">평균 ' + (avg || '-') + ' (' + tot.length + '건). 선정가는 선정일 종가입니다. 기록이 적을 때는 우연일 수 있으니 참고만 하세요.</p>'
+    : '<p class="guide">기록이 아직 없습니다. 다음 종목 선정부터 쌓입니다.</p>');
+}
 function fmt(n){return n.toLocaleString("ko-KR")}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function score(s){
@@ -192,12 +231,25 @@ function render(){
     var sign = cg>=0 ? "+" : "";
     var nl = (lv && lv.news && lv.news.length) ? lv.news : (s.news || []);
     var newsHtml = '<div class="news"><b>관련 최신 뉴스</b>' + (nl.length ? '<ul>' + nl.slice(0,3).map(function(n){ return '<li><a href="' + safeUrl(n.u) + '" target="_blank" rel="noopener noreferrer">' + esc(n.t) + '</a><span class="src">' + esc(n.s || "") + (n.d ? " · " + esc(n.d) : "") + '</span></li>'; }).join("") + '</ul>' : '<div class="guide">불러온 뉴스가 없습니다.</div>') + '<p class="guide">뉴스 제목만 모아 보여 줍니다. 주가가 오른 이유라고 확정할 수는 없어요.</p></div>';
-    var volTxt = (lv && lv.volx!=null) ? "오늘 누적 거래량 평균 대비 <b>"+lv.volx.toFixed(1)+"배</b> · 선정 시점 <b>"+s.volx.toFixed(1)+"배</b>" : "거래량 평균 대비 <b>"+s.volx.toFixed(1)+"배</b>";
+    var vv = (lv && lv.vol != null) ? lv.vol : s.vol, vl = (lv && lv.val != null) ? lv.val : s.val;
+    var vxx = (lv && lv.volx != null) ? lv.volx : s.volx;
+    var volTxt = (lv ? "오늘 누적 " : "") + "거래량 <b>" + (vv != null ? fv(vv) : "-") + "</b> (평균 대비 <b>" + vxx.toFixed(1) + "배</b>)" + (vl != null ? " · 거래대금 <b>" + fmt(vl) + "억</b>" : "");
+    var mc = (lv && lv.mcap) ? lv.mcap : s.mcap, hi = (lv && lv.hi52) ? lv.hi52 : s.hi52;
+    var per = (lv && lv.per) ? lv.per : s.per, pbr = (lv && lv.pbr) ? lv.pbr : s.pbr;
+    var facts = [];
+    if(s.ma20) facts.push("20일선 대비 <b>" + sg((pr / s.ma20 - 1) * 100) + "</b>");
+    if(hi) facts.push("52주 고점 대비 <b>" + sg((pr / hi - 1) * 100) + "</b>");
+    if(mc) facts.push("시총 <b>" + fm(mc) + "</b>");
+    if(per > 0) facts.push("PER <b>" + per.toFixed(1) + "</b>");
+    if(pbr > 0) facts.push("PBR <b>" + pbr.toFixed(2) + "</b>");
     var bars = s.f.map(function(v,k){
       return '<div class="day"><span class="f'+(v<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(v)/max*100)+'%"></span><span class="i'+(s.i[k]<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(s.i[k])/max*100)+'%"></span></div>';
     }).join("");
     var rows = s.f.map(function(v,k){
-      return '<tr><td>'+(k+1)+'일 전</td><td>'+fmt(v)+'</td><td>'+fmt(s.i[k])+'</td></tr>';
+      var back = s.f.length-1-k;
+      var lab = (s.d5 && s.d5[k]) ? s.d5[k] : (back===0 ? '최근일' : back+'일 전');
+      var v5 = (s.vol5 && s.vol5[k]!=null) ? fv(s.vol5[k]) : '-';
+      return '<tr><td>'+lab+'</td><td>'+fmt(v)+'</td><td>'+fmt(s.i[k])+'</td><td>'+v5+'</td></tr>';
     }).reverse().join("");
     var li = document.createElement("li");
     li.className = "item";
@@ -206,13 +258,13 @@ function render(){
         '<div><div class="name">'+(idx+1)+'. '+esc(s.name)+'</div><div class="meta">'+esc(s.market)+' '+esc(s.code)+'</div></div>'+
         '<div><div class="price">'+fmt(pr)+'원</div><div class="chg '+cls+'">'+sign+cg.toFixed(1)+'%</div></div>'+
         '<div class="bars" aria-hidden="true">'+bars+'</div>'+
-        '<div class="vol">'+volTxt+'</div>'+inds(s)+
+        '<div class="vol">'+volTxt+'</div>'+(facts.length ? '<div class="vol">'+facts.join(' · ')+'</div>' : '')+inds(s)+
         '<div class="score"><b>매수 신호 '+s.score+'점</b><span class="tag '+(s.score>=80?'good':s.score>=60?'mid':'low')+'">'+s.label+'</span><div class="sbar"><i style="width:'+s.score+'%"></i></div></div>'+
       '</button>'+
       '<div class="detail"><div>'+s.why+'</div><p class="guide"><b>좋은 점</b> '+s.pos.join(', ')+'<br><b>조심할 점</b> '+(s.neg.length?s.neg.join(', '):'특별히 없음')+'</p>'+
         '<p class="guide">RSI는 70 이상이면 단기 과열, 30 이하면 침체로 봅니다. 볼린저 %는 100에 가까울수록 밴드 상단에 붙어 있다는 뜻이고, MACD 골든크로스는 상승 전환 신호입니다.</p>'+
-        newsHtml+'<table><thead><tr><th>날짜(억원)</th><th>외국인</th><th>기관</th></tr></thead><tbody>'+rows+
-        '<tr><td><b>5일 합계</b></td><td><b>'+fmt(sum(s.f))+'</b></td><td><b>'+fmt(sum(s.i))+'</b></td></tr></tbody></table></div>';
+        newsHtml+'<table><thead><tr><th>날짜</th><th>외국인(억)</th><th>기관(억)</th><th>거래량</th></tr></thead><tbody>'+rows+
+        '<tr><td><b>5일 합계</b></td><td><b>'+fmt(sum(s.f))+'</b></td><td><b>'+fmt(sum(s.i))+'</b></td><td><b>'+(s.vol5 ? fv(sum(s.vol5)) : '-')+'</b></td></tr></tbody></table></div>';
     var btn = li.querySelector(".head");
     btn.addEventListener("click", function(){
       var open = li.classList.toggle("open");
@@ -221,6 +273,7 @@ function render(){
     list.appendChild(li);
   });
   if(!list.children.length){list.innerHTML='<li class="foot">오늘은 조건에 맞는 종목이 없습니다.</li>';}
+  renderHist();
 }
 document.querySelectorAll(".chips button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -237,7 +290,7 @@ function start(d){
   document.getElementById("warn").hidden = !d.sample;
   render();
   if(!d.sample){
-    loadLive();
+    loadLive(); loadHist();
     if(!timerSet){
       timerSet = true;
       setInterval(loadLive, 60000);
