@@ -103,7 +103,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
     <button type="button" data-m="코스닥" aria-pressed="false">코스닥</button>
   </div>
   <ol id="list"></ol>
-  <p class="foot">선정 기준: 최근 5거래일 외국인과 기관의 누적 순매수가 모두 플러스, 오늘 거래량이 20일 평균의 1.5배 이상, 종가가 20일선 위, RSI 50~75, MACD 상승. 지표가 과열이면 표시만 하고 순위에서 뒤로 밉니다. 거래대금이 적은 종목과 관리종목은 제외합니다. 매수 신호 점수는 수급, 거래량, RSI, MACD, 볼린저밴드, 이동평균선을 100점 만점으로 합친 값이고(80점 이상 좋음, 60~79점 보통, 60점 미만 관망), 오를 확률이 아닙니다. 지표가 좋아 보여도 시장 전체가 급락하면 소용이 없습니다. 종목을 고르는 참고용 도구이며 수익을 보장하지 않습니다.</p>
+  <p class="foot">선정 기준: 최근 5거래일 외국인과 기관의 누적 순매수가 모두 플러스, 오늘 거래량이 20일 평균의 1.5배 이상, 종가가 20일선 위, RSI 50~75, MACD 상승. 지표가 과열이거나 오늘 7% 이상, 5일간 25% 이상 급등한 종목은 점수를 깎아 순위를 뒤로 밉니다. 거래대금이 적은 종목과 관리종목은 제외합니다. 매수 신호 점수는 수급, 거래량, RSI, MACD, 볼린저밴드, 이동평균선을 100점 만점으로 합친 값이고(80점 이상 좋음, 60~79점 보통, 60점 미만 관망), 오를 확률이 아닙니다. 지표가 좋아 보여도 시장 전체가 급락하면 소용이 없습니다. 종목을 고르는 참고용 도구이며 수익을 보장하지 않습니다.</p>
 </main>
 <script>
 // 나중에 실제 데이터로 이 DATA만 교체하면 됩니다. (순매수 단위: 억원)
@@ -170,9 +170,9 @@ function render(){
   var d = DATA.date.split("-");
   document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준";
   var lp = document.getElementById("live");
-  if(LIVE && LIVE.updated){ lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준 (몇 분 늦을 수 있음)"; lp.hidden = false; }
+  if(LIVE && LIVE.updated){ var ago = Math.round((Date.now() - new Date(LIVE.updated.replace(" ","T") + ":00+09:00").getTime()) / 60000); lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준" + (ago >= 0 ? " (" + (ago < 60 ? ago + "분 전" : Math.floor(ago/60) + "시간 전") + ")" : ""); lp.hidden = false; }
   var list = document.getElementById("list"); list.innerHTML = "";
-  DATA.items.forEach(function(s){var r=score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
+  DATA.items.forEach(function(s){var r=(s.score!=null && s.pos) ? {n:s.score,label:(s.score>=80?'신호 좋음':s.score>=60?'보통':'관망'),pos:s.pos,neg:s.neg||[]} : score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
   DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
     var max = Math.max.apply(null, s.f.concat(s.i).map(Math.abs)) || 1;
     var lv = (LIVE && LIVE.items) ? LIVE.items[s.code] : null;
@@ -223,7 +223,7 @@ function start(d){
   DATA = d;
   document.getElementById("warn").hidden = !d.sample;
   render();
-  if(!d.sample) loadLive();
+  if(!d.sample){ loadLive(); setInterval(loadLive, 60000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadLive(); }); }
 }
 fetch("data.json?t=" + Date.now(), {cache:"no-store"})
   .then(function(r){ if(!r.ok) throw new Error("no data"); return r.json(); })
