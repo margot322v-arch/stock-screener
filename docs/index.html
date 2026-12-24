@@ -41,7 +41,8 @@ h1{font-size:26px;font-weight:900;letter-spacing:-.03em;margin:4px 0 2px}
 .date{color:var(--sub);font-size:14px;margin:0 0 14px}
 .warn{background:var(--warn-bg);color:var(--warn-ink);font-size:13px;line-height:1.5;
   padding:10px 12px;border-radius:8px;margin:0 0 16px}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--sub);margin:0 0 12px;align-items:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--sub);margin:0 0 12px;align-items:center}
+.legend span{white-space:nowrap}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .chips{display:flex;gap:8px;margin:0 0 14px}
 .chips button{font:inherit;font-size:14px;font-weight:500;color:var(--ink);background:var(--chip);
@@ -83,12 +84,20 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .tag.low{background:var(--warn-bg);color:var(--warn-ink)}
 .sbar{flex-basis:100%;height:8px;background:var(--chip);border-radius:4px;overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#refresh{font:inherit;font-size:14px;font-weight:700;color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:9px 16px;min-height:40px;cursor:pointer;white-space:nowrap}
+#refresh:disabled{opacity:.6}
+.news{margin-top:12px;font-size:14px}
+.news ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.news a{color:var(--down);text-decoration:none;font-weight:500;line-height:1.45}
+.news a:hover{text-decoration:underline}
+.news .src{display:block;font-size:12px;color:var(--sub);margin-top:1px}
 .foot{font-size:12px;color:var(--sub);line-height:1.6;margin-top:20px}
 </style>
 </head>
 <body>
 <main>
-  <h1>오늘의 수급 종목 5</h1>
+  <div class="top"><h1>오늘의 수급 종목 5</h1><button type="button" id="refresh">새로고침</button></div>
   <p class="date" id="date"></p>
   <p class="date" id="live" style="margin-top:-10px" hidden></p>
   <p class="warn" id="warn" hidden>지금 보이는 종목과 숫자는 화면을 확인하기 위한 가상의 샘플입니다. 실제 시세가 아닙니다.</p>
@@ -136,6 +145,8 @@ function loadLive(){
     .then(function(l){ LIVE = l; render(); })
     .catch(function(){});
 }
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function safeUrl(u){return /^https?:\/\//i.test(u)?esc(u):'#'}
 function fmt(n){return n.toLocaleString("ko-KR")}
 function sum(a){return a.reduce(function(x,y){return x+y},0)}
 function score(s){
@@ -168,9 +179,9 @@ function inds(s){
 }
 function render(){
   var d = DATA.date.split("-");
-  document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준";
+  document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준" + (DATA.generated_at ? " · 종목 선정 " + DATA.generated_at.slice(5) : "");
   var lp = document.getElementById("live");
-  if(LIVE && LIVE.updated){ var ago = Math.round((Date.now() - new Date(LIVE.updated.replace(" ","T") + ":00+09:00").getTime()) / 60000); lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준" + (ago >= 0 ? " (" + (ago < 60 ? ago + "분 전" : Math.floor(ago/60) + "시간 전") + ")" : ""); lp.hidden = false; }
+  if(LIVE && LIVE.updated){ var ago = Math.round((Date.now() - new Date(LIVE.updated.replace(" ","T") + ":00+09:00").getTime()) / 60000); lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준" + (ago >= 0 ? " (" + (ago < 60 ? ago + "분 전" : Math.floor(ago/60) + "시간 전") + ")" : "") + " · 화면 확인 " + new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false}); lp.hidden = false; }
   var list = document.getElementById("list"); list.innerHTML = "";
   DATA.items.forEach(function(s){var r=(s.score!=null && s.pos) ? {n:s.score,label:(s.score>=80?'신호 좋음':s.score>=60?'보통':'관망'),pos:s.pos,neg:s.neg||[]} : score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
   DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
@@ -179,6 +190,8 @@ function render(){
     var pr = lv ? lv.price : s.price, cg = lv ? lv.chg : s.chg;
     var cls = cg>=0 ? "up" : "down";
     var sign = cg>=0 ? "+" : "";
+    var nl = (lv && lv.news && lv.news.length) ? lv.news : (s.news || []);
+    var newsHtml = '<div class="news"><b>관련 최신 뉴스</b>' + (nl.length ? '<ul>' + nl.slice(0,3).map(function(n){ return '<li><a href="' + safeUrl(n.u) + '" target="_blank" rel="noopener noreferrer">' + esc(n.t) + '</a><span class="src">' + esc(n.s || "") + (n.d ? " · " + esc(n.d) : "") + '</span></li>'; }).join("") + '</ul>' : '<div class="guide">불러온 뉴스가 없습니다.</div>') + '<p class="guide">뉴스 제목만 모아 보여 줍니다. 주가가 오른 이유라고 확정할 수는 없어요.</p></div>';
     var volTxt = (lv && lv.volx!=null) ? "오늘 누적 거래량 평균 대비 <b>"+lv.volx.toFixed(1)+"배</b> · 선정 시점 <b>"+s.volx.toFixed(1)+"배</b>" : "거래량 평균 대비 <b>"+s.volx.toFixed(1)+"배</b>";
     var bars = s.f.map(function(v,k){
       return '<div class="day"><span class="f'+(v<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(v)/max*100)+'%"></span><span class="i'+(s.i[k]<0?' neg':'')+'" style="height:'+Math.max(4,Math.abs(s.i[k])/max*100)+'%"></span></div>';
@@ -190,7 +203,7 @@ function render(){
     li.className = "item";
     li.innerHTML =
       '<button type="button" class="head" aria-expanded="false">'+
-        '<div><div class="name">'+(idx+1)+'. '+s.name+'</div><div class="meta">'+s.market+' '+s.code+'</div></div>'+
+        '<div><div class="name">'+(idx+1)+'. '+esc(s.name)+'</div><div class="meta">'+esc(s.market)+' '+esc(s.code)+'</div></div>'+
         '<div><div class="price">'+fmt(pr)+'원</div><div class="chg '+cls+'">'+sign+cg.toFixed(1)+'%</div></div>'+
         '<div class="bars" aria-hidden="true">'+bars+'</div>'+
         '<div class="vol">'+volTxt+'</div>'+inds(s)+
@@ -198,7 +211,7 @@ function render(){
       '</button>'+
       '<div class="detail"><div>'+s.why+'</div><p class="guide"><b>좋은 점</b> '+s.pos.join(', ')+'<br><b>조심할 점</b> '+(s.neg.length?s.neg.join(', '):'특별히 없음')+'</p>'+
         '<p class="guide">RSI는 70 이상이면 단기 과열, 30 이하면 침체로 봅니다. 볼린저 %는 100에 가까울수록 밴드 상단에 붙어 있다는 뜻이고, MACD 골든크로스는 상승 전환 신호입니다.</p>'+
-        '<table><thead><tr><th>날짜(억원)</th><th>외국인</th><th>기관</th></tr></thead><tbody>'+rows+
+        newsHtml+'<table><thead><tr><th>날짜(억원)</th><th>외국인</th><th>기관</th></tr></thead><tbody>'+rows+
         '<tr><td><b>5일 합계</b></td><td><b>'+fmt(sum(s.f))+'</b></td><td><b>'+fmt(sum(s.i))+'</b></td></tr></tbody></table></div>';
     var btn = li.querySelector(".head");
     btn.addEventListener("click", function(){
@@ -218,17 +231,31 @@ document.querySelectorAll(".chips button").forEach(function(b){
     render();
   });
 });
-var DATA = SAMPLE;
+var DATA = SAMPLE, timerSet = false;
 function start(d){
   DATA = d;
   document.getElementById("warn").hidden = !d.sample;
   render();
-  if(!d.sample){ loadLive(); setInterval(loadLive, 60000); document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadLive(); }); }
+  if(!d.sample){
+    loadLive();
+    if(!timerSet){
+      timerSet = true;
+      setInterval(loadLive, 60000);
+      document.addEventListener("visibilitychange", function(){ if(!document.hidden) loadAll(); });
+    }
+  }
 }
-fetch("data.json?t=" + Date.now(), {cache:"no-store"})
-  .then(function(r){ if(!r.ok) throw new Error("no data"); return r.json(); })
-  .then(function(d){ start(d); })
-  .catch(function(){ SAMPLE.sample = true; start(SAMPLE); });
+function loadAll(){
+  var b = document.getElementById("refresh");
+  b.disabled = true; b.textContent = "갱신 중…";
+  fetch("data.json?t=" + Date.now(), {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("no data"); return r.json(); })
+    .then(function(d){ start(d); })
+    .catch(function(){ if(DATA === SAMPLE){ SAMPLE.sample = true; start(SAMPLE); } })
+    .then(function(){ setTimeout(function(){ b.disabled = false; b.textContent = "새로고침"; }, 700); });
+}
+document.getElementById("refresh").addEventListener("click", loadAll);
+loadAll();
 </script>
 </body>
 </html>
