@@ -1,147 +1,405 @@
 {
  "sample": false,
- "date": "2026-12-23",
- "generated_at": "2026-12-23 18:22",
+ "date": "2026-12-24",
+ "generated_at": "2026-12-24 18:21",
  "items": [
   {
-   "name": "포스코인터내셔널",
-   "code": "047050",
+   "name": "한국가스공사",
+   "code": "036460",
    "market": "코스피",
-   "price": 54800,
-   "chg": 11.3,
-   "volx": 2.0,
-   "f": [
-    60,
-    31,
-    -7,
-    8,
-    34
-   ],
-   "i": [
-    -3,
-    3,
-    -30,
-    -34,
-    121
-   ],
-   "rsi": 59,
-   "macd": "약화",
-   "bb": 79,
-   "ma": "20일선 돌파",
-   "score": 78,
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.0배입니다."
-  },
-  {
-   "name": "삼성에피스홀딩스",
-   "code": "0126Z0",
-   "market": "코스피",
-   "price": 411000,
-   "chg": 2.0,
-   "volx": 2.6,
-   "f": [
-    -32,
-    4,
-    -26,
-    169,
-    -90
-   ],
-   "i": [
-    -36,
-    -6,
-    -2,
-    122,
-    72
-   ],
-   "rsi": 64,
-   "macd": "골든크로스",
-   "bb": 100,
-   "ma": "정배열",
-   "score": 76,
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.6배입니다."
-  },
-  {
-   "name": "한온시스템",
-   "code": "018880",
-   "market": "코스피",
-   "price": 3930,
-   "chg": 5.9,
-   "volx": 2.8,
-   "f": [
-    0,
-    13,
-    28,
-    2,
-    50
-   ],
-   "i": [
-    9,
-    6,
-    8,
-    -2,
-    60
-   ],
-   "rsi": 68,
-   "macd": "상승",
-   "bb": 99,
-   "ma": "정배열",
-   "score": 73,
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.8배입니다."
-  },
-  {
-   "name": "현대바이오",
-   "code": "048410",
-   "market": "코스닥",
-   "price": 6830,
-   "chg": 8.6,
+   "price": 37600,
+   "chg": 0.3,
    "volx": 1.7,
    "f": [
-    1,
-    8,
-    -6,
-    -8,
-    13
+    -43,
+    25,
+    65,
+    42,
+    58
    ],
    "i": [
+    -4,
+    45,
     0,
-    2,
-    5,
-    -2,
-    1
+    74,
+    38
    ],
-   "rsi": 56,
-   "macd": "약화",
-   "bb": 65,
-   "ma": "정배열",
-   "score": 73,
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.7배입니다."
+   "rsi": 58,
+   "macd": "골든크로스",
+   "bb": 99,
+   "ma": "20일선 위",
+   "ret5": 3.7,
+   "vol": 325188,
+   "val": 123,
+   "vol5": [
+    250480,
+    327630,
+    329338,
+    386287,
+    325188
+   ],
+   "d5": [
+    "12/18",
+    "12/21",
+    "12/22",
+    "12/23",
+    "12/24"
+   ],
+   "ma20": 36230,
+   "score": 72,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 늘었음",
+    "RSI가 과열 없이 힘을 받는 구간",
+    "MACD가 상승 전환"
+   ],
+   "neg": [
+    "볼린저 상단에 붙어 있어 되돌림 가능"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.7배입니다.",
+   "news": [
+    {
+     "t": "한국가스공사, 대구·경북 10개 대학과 R&D 협력 강화",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hMkZEcW9ob3V4c3NXT3p1Tm5EVFlhSkZSemRkMFgyZnYyQXQzc095bG96U2xabElWSXVxOUpualhzeVkwb25MN21qNFc0Z3lNazRyRlNLY3hqMzNaQWFTdzQ2QlFrT1FwUTRtTWZ3?oc=5",
+     "s": "국제뉴스",
+     "d": "12-24 14:23"
+    },
+    {
+     "t": "한국가스공사, 대구시와 매립가스 고부가가치 자원화 추진",
+     "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOdmlhUTlWR2EzdFNYNThQMGFNcXlSRFhRd1dGX2VuTnBCa1Q1blZRY1V2S055UXJ1RlZUNWVRZlZvb09SNXBqTTNFczU?oc=5",
+     "s": "시사 앤 뉴스",
+     "d": "12-24 16:26"
+    },
+    {
+     "t": "한국가스공사 강원본부, 원주 취약계층에 3,000만원 상당 물품 후원",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zZE0yQjNucWpTcjhZZUZtTEx0UGJ0V1JvN0d3QUVhS2t1Wk43VFFBbmZ4VTJudFQ0TVJtTndYc21ocTEwVE1WUGEtMVVOUTRZc2tVRF9TNFBQTFE?oc=5",
+     "s": "강원일보",
+     "d": "12-24 10:43"
+    }
+   ],
+   "mcap": 34710,
+   "hi52": 45700,
+   "per": 26.1,
+   "pbr": 0.3
   },
   {
-   "name": "두산에너빌리티",
-   "code": "034020",
+   "name": "현대글로비스",
+   "code": "086280",
    "market": "코스피",
-   "price": 56900,
-   "chg": 9.6,
-   "volx": 2.6,
+   "price": 233500,
+   "chg": 0.9,
+   "volx": 1.9,
    "f": [
-    -27,
-    126,
-    -88,
-    -62,
-    247
+    -138,
+    -39,
+    10,
+    55,
+    175
    ],
    "i": [
-    85,
-    202,
-    168,
-    8,
-    512
+    235,
+    34,
+    74,
+    45,
+    -5
+   ],
+   "rsi": 67,
+   "macd": "상승",
+   "bb": 100,
+   "ma": "정배열",
+   "ret5": 7.9,
+   "vol": 271840,
+   "val": 639,
+   "vol5": [
+    314927,
+    172700,
+    115250,
+    111661,
+    271840
+   ],
+   "d5": [
+    "12/18",
+    "12/21",
+    "12/22",
+    "12/23",
+    "12/24"
+   ],
+   "ma20": 215975,
+   "score": 68,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 늘었음",
+    "RSI가 강세 구간",
+    "MACD 상승 유지",
+    "이동평균선이 상승 흐름"
+   ],
+   "neg": [
+    "볼린저 상단에 붙어 있어 되돌림 가능"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
+   "news": [
+    {
+     "t": "현대글로비스: 해운 수요 확대 + 로봇 기대감",
+     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhTl9CamxqaUpkT2dTU3Jva3d3U3ZOdXpRc0ItMEFoRHFVMTFHRjRkV3ZFa3J2MVp0dTFyWEhUMGRJd0JqNzd5NGh4V1pmd1pzY3JITUFBMEhVT2dEY1VkRHBKczJSc3FRLUt4NGkzRzBWWHRxWEJQZVF3WQ?oc=5",
+     "s": "데일리바이트(DAILY BYTE)",
+     "d": "12-24 14:23"
+    },
+    {
+     "t": "현대차그룹, 완성차 생산기지 재편에…현대글로비스 '中 수출·종합물류'로 새 돌파구",
+     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBibXZNTGRvSnJ5eVZiVktOMjA2YktrcWc0OEFsNERkSy1qcHIyeXIzY3JWXzBVeXBUdGk4UXlFdG9BbENsQTJyd2xNY1F2T3hSa3g4Z0JjOWhrb0dXVWVyMtIBeEFVX3lxTE96NV94N0MtNVU1STlfZlU0REVwcjExckhQUFZVXzJpNWVIM2R5dVNSNVk5Z2hwSEpIdVhuZnowREx0bnYtb014UlVjZDNCVmZMZFEwWXdKYi1YZ2cyOUk0TDVfUnlTNnZYajB3Y1Z1WFpLTFVxS21XNw?oc=5",
+     "s": "뉴시스",
+     "d": "12-24 06:00"
+    },
+    {
+     "t": "현대글로비스, SK온과 북미권역 배터리 공급망 구축 위해 맞손 | 뉴스 | 현대자동차그룹",
+     "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb3VmMXhvaHk4VGtoWXJmZng4N19xUHVzd084bXk2ZlFrek1VeW5SYmtLajdYYjNZSFJpUkpFSThXbHdLZTRscFRPUGkxbXhfeC1EbnAtTEJ1QTlaU1BVRDBSOGc5Zjl1NG54RVdGc1pzNGRtUVlNOGdBVUZ2YjlLN2hJT01hYmJxeG90VVdRUktjOWRsQ1BtbU5FVWxYQQ?oc=5",
+     "s": "Hyundai Motor Group",
+     "d": "12-22 10:00"
+    }
+   ],
+   "mcap": 175125,
+   "hi52": 296000,
+   "per": 10.1,
+   "pbr": 1.69
+  },
+  {
+   "name": "지씨지놈",
+   "code": "340450",
+   "market": "코스닥",
+   "price": 14190,
+   "chg": 0.0,
+   "volx": 1.5,
+   "f": [
+    6,
+    27,
+    20,
+    -2,
+    -34
+   ],
+   "i": [
+    -14,
+    28,
+    18,
+    -32,
+    1
    ],
    "rsi": 65,
+   "macd": "약화",
+   "bb": 85,
+   "ma": "정배열",
+   "ret5": 17.3,
+   "vol": 2711441,
+   "val": 376,
+   "vol5": [
+    551642,
+    5962935,
+    6689072,
+    4179346,
+    2711441
+   ],
+   "d5": [
+    "12/18",
+    "12/21",
+    "12/22",
+    "12/23",
+    "12/24"
+   ],
+   "ma20": 11700,
+   "score": 63,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 늘었음",
+    "RSI가 강세 구간",
+    "이동평균선이 상승 흐름"
+   ],
+   "neg": [
+    "MACD 상승 힘이 약해지는 중"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.5배입니다.",
+   "news": [
+    {
+     "t": "지씨지놈 이어 루닛까지…대출 갚으려 지분 파는 코스닥 대주주들",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBTclBCR2ItR0RvOGJvNVdLZEhhX1dLcnBQdGJQc2czWlAySzVHcjN4QjUtMmc5ejltLXhoTjVRMnd1UUtXODUxM2pSYjBwWEpkVUlReWg5UF9xeVRveDZJa2luX0pVc3Z0REdz?oc=5",
+     "s": "대한데일리",
+     "d": "12-24 09:21"
+    },
+    {
+     "t": "[엄브렐라] 주가 뛰자 110억 판 지씨지놈 대표들…\"남은 73만주 추가 매물 경계\" By 알파경제 alphabiz",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBES1dreDhXN0w1V2FIbV9YRk41My1hcDFkSWpWc1NfdDk2aV9VdXdQc3VubUYtTlVySFdncTJGTzQwT2Vsam9PaHY2TzVvYm1nTlNkZmFSZzB0d2V3cHNHSlE2NDUzcWhkQW1ZMzFkN1A?oc=5",
+     "s": "Investing.com 한국어",
+     "d": "12-24 08:28"
+    },
+    {
+     "t": "지씨지놈, 산전검사ㆍ암 조기선별검사로 해외시장 공략",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VUEJuTVBFdlVWc1M0dEFWWFdsR1dOb1pDeTNZcEE0R1hXa294SUs0MDJVTG9RaUpHak9YWTBEczVmcFZ1X2NmTlJSZEFsS0RwQjJQaE1fTXZHSVhtcGc4b3lIOGJtN2Et?oc=5",
+     "s": "의약뉴스",
+     "d": "12-22 12:09"
+    }
+   ],
+   "mcap": 3356,
+   "hi52": 16470,
+   "per": -221.7,
+   "pbr": 8.39
+  },
+  {
+   "name": "현대차",
+   "code": "005380",
+   "market": "코스피",
+   "price": 325500,
+   "chg": 2.8,
+   "volx": 1.9,
+   "f": [
+    101,
+    1004,
+    -471,
+    -148,
+    -41
+   ],
+   "i": [
+    202,
+    489,
+    472,
+    238,
+    278
+   ],
+   "rsi": 71,
    "macd": "상승",
    "bb": 100,
    "ma": "20일선 위",
-   "score": 68,
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.6배입니다."
+   "ret5": 22.8,
+   "vol": 1266316,
+   "val": 4170,
+   "vol5": [
+    649515,
+    2311283,
+    1536074,
+    1078047,
+    1266316
+   ],
+   "d5": [
+    "12/18",
+    "12/21",
+    "12/22",
+    "12/23",
+    "12/24"
+   ],
+   "ma20": 281600,
+   "score": 54,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 늘었음",
+    "MACD 상승 유지"
+   ],
+   "neg": [
+    "RSI가 높아 단기 과열",
+    "볼린저 상단에 붙어 있어 되돌림 가능"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
+   "news": [
+    {
+     "t": "美 신차 판매 증가분 70%가 하이브리드…현대차·기아 웃는다",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOaDQ5M1RLZlJBNFlCaEhEeHFaZS1kX3ZEZThYWVV3OWJPSlZXQ0M0VXJCMVpTS0FLTW1oLUE5Q2RXV1EtUEdwR2twQm5PN0VIWHF6bk0tRFN2QQ?oc=5",
+     "s": "파이낸셜뉴스",
+     "d": "12-24 16:14"
+    },
+    {
+     "t": "'아틀라스' 새로운 영상 떴다…기대감에 현대차 32만원 돌파",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQTzRaV1VGMFlxMWpReFE1RXl0WVY0VFI2SW9ZVEFTMEI2SjVzQXBUVHJGS2JobzAyeDhaYmN5WVI5dFc0eDZhQjNjYUZYNXRaU0lQdnZlR0cwZw?oc=5",
+     "s": "한국경제",
+     "d": "12-24 16:04"
+    },
+    {
+     "t": "[특징주] 현대차그룹株, ‘CES 2027’ 기대감에 강세",
+     "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXNGVWF4YkphRUFYcm9WME51LXJEMkR0am9OYTZBZDFTQnR4SDJuYmZmTTVPbl9YYWFMc3Y4d2J2RXozSmN6d002U01WMVNNTm85eFoxUnUyNDFYVTNQS0lraVQ0MUN1Uzl2QkN0ekZtX1VCTEZWc2RERENLWEhnLUV2WjZoeG9h0gGcAUFVX3lxTE9xNk53ZVRhTXVaRDVCbVQxM3ZPOEtnUVNBODlWeWliUFNFMEpneGVKeHNtRVRySGJyTXQ4eXBSeUpaNnRrM0N1cmtmQzFoXzJxd19DdURDS0tuLUJlN1Bkek1ZdHZsVkxYOU13QVZGcnkxVVlxeWN0dnVIYzdsSE1Tbnp6THkxQ0pndlRHQ3l5YlVpWVdKZTFtajdmbQ?oc=5",
+     "s": "Chosunbiz",
+     "d": "12-24 09:29"
+    }
+   ],
+   "mcap": 663301,
+   "hi52": 783000,
+   "per": 9.2,
+   "pbr": 0.74
+  },
+  {
+   "name": "아주IB투자",
+   "code": "027360",
+   "market": "코스닥",
+   "price": 5180,
+   "chg": 25.7,
+   "volx": 8.0,
+   "f": [
+    -11,
+    4,
+    -8,
+    -6,
+    48
+   ],
+   "i": [
+    1,
+    1,
+    -1,
+    0,
+    11
+   ],
+   "rsi": 80,
+   "macd": "상승",
+   "bb": 100,
+   "ma": "정배열",
+   "ret5": 24.8,
+   "vol": 66484543,
+   "val": 3260,
+   "vol5": [
+    4129717,
+    3187807,
+    3612116,
+    18020331,
+    66484543
+   ],
+   "d5": [
+    "12/18",
+    "12/21",
+    "12/22",
+    "12/23",
+    "12/24"
+   ],
+   "ma20": 3603,
+   "score": 44,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 크게 늘었음",
+    "MACD 상승 유지",
+    "이동평균선이 상승 흐름"
+   ],
+   "neg": [
+    "RSI가 높아 단기 과열",
+    "볼린저 상단에 붙어 있어 되돌림 가능",
+    "오늘 15% 이상 급등해 추격 매수 위험이 큼"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 8.0배입니다.",
+   "news": [
+    {
+     "t": "[장중수급포착] 아주IB투자, 외국인/기관 동시 순매수… 주가 +19.17%",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5iZzBPR21YMld0R1d0aVZFckVtb05MdWxkUk1jeWFoUkhWNlVGU3JRYmZMZmtJTkVyMlZGU0VQTkZ6cFNaNU1hQXVVNVFBdUF0NE9UdEQtWjU5dnhL?oc=5",
+     "s": "뉴스핌",
+     "d": "12-24 10:16"
+    },
+    {
+     "t": "[특징주] 외국인 화신정공·기관 삼성전자 순매수…아주IB투자 동반 매수",
+     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDTDNHdnRuaE5iVWNKcjh5aHpxX2txWGRYVVdNcUItOUtHelRBdVYxM0ViNW1uUGFPZmczZldFS2ZjNGp6QmJEMDV2aUJoRWNHT0hoYUhnMUpRZ2ctV0wxbV9EVHlJcEhiSkE?oc=5",
+     "s": "뉴스티앤티",
+     "d": "12-24 11:26"
+    },
+    {
+     "t": "아주IB투자 주가 19% 급등…스페이스X 스타십 성공, 투자수익으로 이어질까",
+     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9DV3RDYmdBbm5fR01XNHVwQm1ib18xX2Q3YXJqUjBQNkFGdjNMbV9wRXVBOVFzOFc0S3B3a0Z6aVBpQzBkMjVBVkdOQmEzYnVzZEd5MHFuX1ZNdTFYWWxGV0xHcm5FUDlla2dwNC0zU2p4UQ?oc=5",
+     "s": "톱스타뉴스",
+     "d": "12-24 13:47"
+    }
+   ],
+   "mcap": 6275,
+   "hi52": 19950,
+   "per": 75.1,
+   "pbr": 2.33
   }
  ]
 }
