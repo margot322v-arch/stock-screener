@@ -2,19 +2,21 @@ name: live-quotes
 
 on:
   schedule:
-    - cron: "*/5 0-6 * * 1-5"   # 평일 한국시간 09:00~15:55, 5분 간격 (GitHub 사정으로 늦을 수 있음)
-  workflow_dispatch:
+    - cron: "0,30 23 * * 0-4"    # 평일 한국시간 08:00, 08:30
+    - cron: "0,30 0-6 * * 1-5"   # 평일 한국시간 09:00 ~ 15:30, 30분마다 (이어받기용)
+  workflow_dispatch:              # 수동 실행 버튼
 
 permissions:
   contents: write
 
 concurrency:
   group: live-quotes
-  cancel-in-progress: true
+  cancel-in-progress: false       # 이미 돌고 있으면 끝날 때까지 기다렸다가 이어받음
 
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,17 +29,9 @@ jobs:
           path: .kis_token.json
           key: kis-token-${{ github.run_id }}
           restore-keys: kis-token-
-      - name: 시세 조회
+      - name: 장중 시세 반복 조회 (1분 간격)
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
           KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
-        run: python live.py
-      - name: live 브랜치에 저장
-        run: |
-          mkdir /tmp/pub && cp live.json /tmp/pub/
-          cd /tmp/pub
-          git init -q
-          git checkout -q -b live
-          git add live.json
-          git -c user.name=screener-bot -c user.email=screener-bot@users.noreply.github.com commit -q -m "live"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live
+          GH_TOKEN: ${{ github.token }}
+        run: python live.py --loop
