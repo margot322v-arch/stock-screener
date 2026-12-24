@@ -83,10 +83,37 @@ def main():
                 "price": price,
                 "chg": round(sc.to_num(o.get("prdy_ctrt")), 1),
                 "volx": round(vol / avg, 1) if avg else None,
+                "vol": int(vol),
+                "val": int(round(sc.to_num(o.get("acml_tr_pbmn")) / 1e8)),
             }
+            out["items"][code].update({k: v for k, v in sc.quote_fields(o).items() if v is not None})
             news = sc.fetch_news(it.get("name", ""))
             if news:
                 out["items"][code]["news"] = news
+
+    # 지난 추천 종목의 현재가 (최근 6회 추천분)
+    out["hist"] = {}
+    try:
+        with open("docs/history.json", encoding="utf-8") as fp:
+            hist = json.load(fp)
+    except Exception:
+        hist = []
+    for h in hist[-6:]:
+        for x in h.get("items", []):
+            code = x["code"]
+            if code in out["hist"]:
+                continue
+            if code in out["items"]:
+                out["hist"][code] = out["items"][code]["price"]
+                continue
+            j = sc.call(
+                "/uapi/domestic-stock/v1/quotations/inquire-price",
+                "FHKST01010100",
+                {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code},
+            )
+            p = int(sc.to_num(((j or {}).get("output") or {}).get("stck_prpr")))
+            if p > 0:
+                out["hist"][code] = p
 
     with open("live.json", "w", encoding="utf-8") as fp:
         json.dump(out, fp, ensure_ascii=False)

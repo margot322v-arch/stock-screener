@@ -140,6 +140,27 @@ def fetch_investor(code):
     return (j or {}).get("output", []) or []
 
 
+def fetch_quote(code):
+    """현재가 조회에서 시가총액, 52주 최고가, PER, PBR 를 가져옵니다."""
+    j = call(
+        "/uapi/domestic-stock/v1/quotations/inquire-price",
+        "FHKST01010100",
+        {"FID_COND_MRKT_DIV_CODE": "J", "FID_INPUT_ISCD": code},
+    )
+    return (j or {}).get("output", {}) or {}
+
+
+def quote_fields(o):
+    def num(k):
+        return to_num(o.get(k))
+    return {
+        "mcap": int(num("hts_avls")) or None,   # 억원
+        "hi52": int(num("w52_hgpr")) or None,   # 52주 최고가(원)
+        "per": round(num("per"), 1) or None,
+        "pbr": round(num("pbr"), 2) or None,
+    }
+
+
 def fetch_chart(code, today):
     start = (today - dt.timedelta(days=170)).strftime("%Y%m%d")
     end = today.strftime("%Y%m%d")
@@ -395,6 +416,7 @@ def analyze(code, meta, inv_rows, out1, chart_rows):
     vols = [to_num(r.get("acml_vol")) for r in rows]
     vals = [to_num(r.get("acml_tr_pbmn")) for r in rows]
 
+    vmap = {r["stck_bsop_date"]: to_num(r.get("acml_vol")) for r in rows}
     avg_vol20 = sum(vols[-21:-1]) / 20.0
     if avg_vol20 <= 0:
         return None, "거래량 없음"
@@ -434,6 +456,11 @@ def analyze(code, meta, inv_rows, out1, chart_rows):
         "bb": int(round(bb)),
         "ma": ma,
         "ret5": round((closes[-1] / closes[-6] - 1) * 100.0, 1),
+        "vol": int(vols[-1]),                       # 오늘 거래량(주)
+        "val": int(round(vals[-1] / 1e8)),          # 오늘 거래대금(억원)
+        "vol5": [int(vmap.get(r["stck_bsop_date"], 0)) for r in inv5],
+        "d5": [r["stck_bsop_date"][4:6] + "/" + r["stck_bsop_date"][6:] for r in inv5],
+        "ma20": int(round(sma(closes, 20))),
     }
     item["score"], item["pos"], item["neg"] = score(item)
     item["why"] = make_why(item)
@@ -494,6 +521,7 @@ def main():
     top = passed[:5]
     for s_ in top:
         s_["news"] = fetch_news(s_["name"])
+        s_.update({k: v for k, v in quote_fields(fetch_quote(s_["code"])).items() if v is not None})
     asof = max((s["asof"] for s in top), default=None)
     out = {
         "sample": False,
@@ -505,6 +533,23 @@ def main():
     with open(OUT_PATH, "w", encoding="utf-8") as fp:
         json.dump(out, fp, ensure_ascii=False, indent=1)
     log("docs/data.json 저장 완료:", [s["name"] for s in top])
+
+    # 지난 추천 기록 (선정일 종가 기준) - 나중에 점수가 쓸 만했는지 확인하는 데 씁니다
+    if top:
+        hist_path = os.path.join(os.path.dirname(OUT_PATH), "history.json")
+        try:
+            with open(hist_path, encoding="utf-8") as fp:
+                hist = json.load(fp)
+        except Exception:
+            hist = []
+        hist = [h for h in hist if h.get("date") != out["date"]]
+        hist.append({
+            "date": out["date"],
+            "items": [{"code": s_["code"], "name": s_["name"], "price": s_["price"], "score": s_["score"]} for s_ in top],
+        })
+        with open(hist_path, "w", encoding="utf-8") as fp:
+            json.dump(hist[-30:], fp, ensure_ascii=False)
+        log("docs/history.json 저장 완료")
 
 
 if __name__ == "__main__":
