@@ -84,6 +84,9 @@ def main():
                 "chg": round(sc.to_num(o.get("prdy_ctrt")), 1),
                 "volx": round(vol / avg, 1) if avg else None,
             }
+            news = sc.fetch_news(it.get("name", ""))
+            if news:
+                out["items"][code]["news"] = news
 
     with open("live.json", "w", encoding="utf-8") as fp:
         json.dump(out, fp, ensure_ascii=False)

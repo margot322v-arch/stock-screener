@@ -8,6 +8,9 @@ import sys
 import json
 import time
 import datetime as dt
+import email.utils
+import urllib.parse
+import xml.etree.ElementTree as ET
 
 import requests
 
@@ -157,6 +160,49 @@ def fetch_chart(code, today):
     return j.get("output1", {}) or {}, j.get("output2", []) or []
 
 
+# ---------------------------------------------------------------- 관련 뉴스 (제목과 링크만)
+def fetch_news(name, limit=3):
+    """구글 뉴스 검색 결과(RSS)에서 최근 3일 내 기사 제목과 링크를 가져옵니다. 실패하면 빈 목록."""
+    try:
+        q = urllib.parse.quote('"%s" when:3d' % name)
+        url = "https://news.google.com/rss/search?q=%s&hl=ko&gl=KR&ceid=KR:ko" % q
+        r = requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
+        if r.status_code != 200:
+            log("뉴스 조회 실패. HTTP", r.status_code)
+            return []
+        root = ET.fromstring(r.content)
+        rows = []
+        for it in root.iter("item"):
+            title = (it.findtext("title") or "").strip()
+            link = (it.findtext("link") or "").strip()
+            src = (it.findtext("source") or "").strip()
+            if src and title.endswith(" - " + src):
+                title = title[: -(len(src) + 3)]
+            if not title or not link.startswith("http"):
+                continue
+            d = ""
+            try:
+                t = email.utils.parsedate_to_datetime(it.findtext("pubDate"))
+                d = t.astimezone(dt.timezone(dt.timedelta(hours=9))).strftime("%m-%d %H:%M")
+            except Exception:
+                pass
+            rows.append({"t": title, "u": link, "s": src, "d": d})
+        named = [x for x in rows if name in x["t"]]
+        pick, seen = [], set()
+        for x in (named or rows):
+            key = x["t"][:18]
+            if key in seen:
+                continue
+            seen.add(key)
+            pick.append(x)
+            if len(pick) >= limit:
+                break
+        return pick
+    except Exception as e:
+        log("뉴스 조회 실패:", type(e).__name__)
+        return []
+
+
 # ---------------------------------------------------------------- 보조지표 계산
 def to_num(x):
     try:
@@ -250,41 +296,78 @@ def ma_state(closes):
 
 # ---------------------------------------------------------------- 점수 (화면 코드와 같은 기준)
 def score(s):
+    """100점 만점 점수와 '좋은 점/조심할 점' 목록을 돌려줍니다. (화면은 이 값을 그대로 보여 줍니다)"""
     n = 0
+    pos, neg = [], []
     fs, is_ = sum(s["f"]), sum(s["i"])
     all_buy = all(v > 0 for v in s["f"]) and all(v > 0 for v in s["i"])
     if fs > 0 and is_ > 0:
         n += 25
+        pos.append("외국인과 기관이 함께 사고 있음")
+    else:
+        neg.append("외국인·기관 수급이 한쪽에 치우침")
     if all_buy:
         n += 10
+        pos.append("5일 내내 순매수")
     if s["volx"] >= 2:
         n += 15
+        pos.append("거래량이 크게 늘었음")
     elif s["volx"] >= 1.5:
         n += 10
+        pos.append("거래량이 늘었음")
+    else:
+        neg.append("거래량 증가가 약함")
     rsi = s["rsi"]
     if rsi >= 70:
         n += 5
+        neg.append("RSI가 높아 단기 과열")
     elif rsi >= 62:
         n += 14
+        pos.append("RSI가 강세 구간")
     elif rsi >= 50:
         n += 20
+        pos.append("RSI가 과열 없이 힘을 받는 구간")
     elif rsi >= 40:
         n += 8
+    else:
+        neg.append("RSI가 약함")
     if s["macd"] == "골든크로스":
         n += 15
+        pos.append("MACD가 상승 전환")
     elif s["macd"] == "상승":
         n += 12
+        pos.append("MACD 상승 유지")
     else:
         n += 3
+        neg.append("MACD 상승 힘이 약해지는 중")
     if s["bb"] > 90:
         n += 2
+        neg.append("볼린저 상단에 붙어 있어 되돌림 가능")
     elif s["bb"] > 80:
         n += 6
     else:
         n += 10
+        pos.append("볼린저 상단까지 여유가 있음")
     if s["ma"] in ("정배열", "20일선 돌파"):
         n += 5
-    return min(95, n)
+        pos.append("이동평균선이 상승 흐름")
+    n = min(95, n)
+
+    # ---- 추격 매수 위험 감점 ----
+    chg = s.get("chg", 0)
+    if chg >= 15:
+        n -= 20
+        neg.append("오늘 15% 이상 급등해 추격 매수 위험이 큼")
+    elif chg >= 10:
+        n -= 15
+        neg.append("오늘 10% 이상 급등해 추격 매수 위험이 큼")
+    elif chg >= 7:
+        n -= 8
+        neg.append("오늘 7% 이상 올라 추격 매수 주의")
+    if s.get("ret5", 0) >= 25:
+        n -= 10
+        neg.append("5거래일 동안 이미 25% 이상 올랐음")
+    return max(0, n), pos, neg
 
 
 def analyze(code, meta, inv_rows, out1, chart_rows):
@@ -350,8 +433,9 @@ def analyze(code, meta, inv_rows, out1, chart_rows):
         "macd": macd,
         "bb": int(round(bb)),
         "ma": ma,
+        "ret5": round((closes[-1] / closes[-6] - 1) * 100.0, 1),
     }
-    item["score"] = score(item)
+    item["score"], item["pos"], item["neg"] = score(item)
     item["why"] = make_why(item)
     item["asof"] = asof
     return item, ""
@@ -408,6 +492,8 @@ def main():
 
     passed.sort(key=lambda s: (-s["score"], -s["volx"]))
     top = passed[:5]
+    for s_ in top:
+        s_["news"] = fetch_news(s_["name"])
     asof = max((s["asof"] for s in top), default=None)
     out = {
         "sample": False,
