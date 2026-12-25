@@ -1,14 +1,14 @@
 {
  "sample": false,
  "date": "2026-12-24",
- "generated_at": "2026-12-24 18:21",
+ "generated_at": "2026-12-25 18:18",
  "items": [
   {
    "name": "한국가스공사",
    "code": "036460",
    "market": "코스피",
-   "price": 37600,
-   "chg": 0.3,
+   "price": 37550,
+   "chg": 0.1,
    "volx": 1.7,
    "f": [
     -43,
@@ -26,17 +26,17 @@
    ],
    "rsi": 58,
    "macd": "골든크로스",
-   "bb": 99,
+   "bb": 97,
    "ma": "20일선 위",
-   "ret5": 3.7,
-   "vol": 325188,
+   "ret5": 3.6,
+   "vol": 325863,
    "val": 123,
    "vol5": [
     250480,
     327630,
     329338,
     386287,
-    325188
+    325863
    ],
    "d5": [
     "12/18",
@@ -45,7 +45,7 @@
     "12/23",
     "12/24"
    ],
-   "ma20": 36230,
+   "ma20": 36228,
    "score": 72,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -59,25 +59,25 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.7배입니다.",
    "news": [
     {
-     "t": "한국가스공사, 대구·경북 10개 대학과 R&D 협력 강화",
-     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hMkZEcW9ob3V4c3NXT3p1Tm5EVFlhSkZSemRkMFgyZnYyQXQzc095bG96U2xabElWSXVxOUpualhzeVkwb25MN21qNFc0Z3lNazRyRlNLY3hqMzNaQWFTdzQ2QlFrT1FwUTRtTWZ3?oc=5",
-     "s": "국제뉴스",
-     "d": "12-24 14:23"
+     "t": "[프로농구 창원전적] 한국가스공사 77-72 LG",
+     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04MHJOUGgxaWFUWHJjelRmT2VvMUxHdGlqNFdfUG9zS3RYZkN1a0RSSTkzN0NvQk1aSWhNVTJsZUJzSjVaUWhpWU5JcTZzSy1TZHFHUUlxRjZQRGfSAWBBVV95cUxONVp0QmotNV9ETTBCTmNQcGdaLXZ0clVIVUE0VTFRZVZzMktJSWpWV3NmaXc5RVlXUk1LWFpmVldBbDNpbl8wVll1UXVhTmJQdzRmbUk0cXNpVDRzNVU0MWE?oc=5",
+     "s": "연합뉴스",
+     "d": "12-25 16:00"
     },
     {
-     "t": "한국가스공사, 대구시와 매립가스 고부가가치 자원화 추진",
-     "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBOdmlhUTlWR2EzdFNYNThQMGFNcXlSRFhRd1dGX2VuTnBCa1Q1blZRY1V2S055UXJ1RlZUNWVRZlZvb09SNXBqTTNFczU?oc=5",
-     "s": "시사 앤 뉴스",
-     "d": "12-24 16:26"
+     "t": "[AI그래픽] 25일 KBL 창원 LG-한국가스공사전 기록, 가스공사 리바운드 7개 우위",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJbUkteUlKMU9fc1NtQXdCUTQ4TUM0VnBlMWk1LXNCR05KX0FnVDdaRVdfQ1JmbXJITjBmYlVNU090SExiUG5WU2tYVHpEcF8tVV9QZWFadkJNd0ts?oc=5",
+     "s": "뉴스핌",
+     "d": "12-25 16:34"
     },
     {
-     "t": "한국가스공사 강원본부, 원주 취약계층에 3,000만원 상당 물품 후원",
-     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zZE0yQjNucWpTcjhZZUZtTEx0UGJ0V1JvN0d3QUVhS2t1Wk43VFFBbmZ4VTJudFQ0TVJtTndYc21ocTEwVE1WUGEtMVVOUTRZc2tVRF9TNFBQTFE?oc=5",
-     "s": "강원일보",
-     "d": "12-24 10:43"
+     "t": "이주영 개인 최다 29점, 대역전승 한국가스공사…연승의 땅 '창원'에서 연패 없이 승리",
+     "u": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE1aWFF1QjBCNmhBOFJYdWRKNEppbTVRZ0sxaVlyV2s1WTFWRDc1RTE3S2g5U2o1T2hmY2kwVzZ1Z3FFbDk5MGNpMXdjOWg?oc=5",
+     "s": "대구MBC",
+     "d": "12-25 16:32"
     }
    ],
-   "mcap": 34710,
+   "mcap": 34664,
    "hi52": 45700,
    "per": 26.1,
    "pbr": 0.3
@@ -86,15 +86,15 @@
    "name": "현대글로비스",
    "code": "086280",
    "market": "코스피",
-   "price": 233500,
-   "chg": 0.9,
+   "price": 234500,
+   "chg": 1.3,
    "volx": 1.9,
    "f": [
     -138,
     -39,
     10,
     55,
-    175
+    176
    ],
    "i": [
     235,
@@ -103,19 +103,19 @@
     45,
     -5
    ],
-   "rsi": 67,
+   "rsi": 68,
    "macd": "상승",
    "bb": 100,
    "ma": "정배열",
-   "ret5": 7.9,
-   "vol": 271840,
-   "val": 639,
+   "ret5": 8.3,
+   "vol": 273390,
+   "val": 642,
    "vol5": [
     314927,
     172700,
     115250,
     111661,
-    271840
+    273390
    ],
    "d5": [
     "12/18",
@@ -124,7 +124,7 @@
     "12/23",
     "12/24"
    ],
-   "ma20": 215975,
+   "ma20": 216025,
    "score": 68,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -139,42 +139,42 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
    "news": [
     {
-     "t": "현대글로비스: 해운 수요 확대 + 로봇 기대감",
-     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhTl9CamxqaUpkT2dTU3Jva3d3U3ZOdXpRc0ItMEFoRHFVMTFHRjRkV3ZFa3J2MVp0dTFyWEhUMGRJd0JqNzd5NGh4V1pmd1pzY3JITUFBMEhVT2dEY1VkRHBKczJSc3FRLUt4NGkzRzBWWHRxWEJQZVF3WQ?oc=5",
-     "s": "데일리바이트(DAILY BYTE)",
-     "d": "12-24 14:23"
-    },
-    {
      "t": "현대차그룹, 완성차 생산기지 재편에…현대글로비스 '中 수출·종합물류'로 새 돌파구",
      "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBibXZNTGRvSnJ5eVZiVktOMjA2YktrcWc0OEFsNERkSy1qcHIyeXIzY3JWXzBVeXBUdGk4UXlFdG9BbENsQTJyd2xNY1F2T3hSa3g4Z0JjOWhrb0dXVWVyMtIBeEFVX3lxTE96NV94N0MtNVU1STlfZlU0REVwcjExckhQUFZVXzJpNWVIM2R5dVNSNVk5Z2hwSEpIdVhuZnowREx0bnYtb014UlVjZDNCVmZMZFEwWXdKYi1YZ2cyOUk0TDVfUnlTNnZYajB3Y1Z1WFpLTFVxS21XNw?oc=5",
      "s": "뉴시스",
      "d": "12-24 06:00"
     },
     {
-     "t": "현대글로비스, SK온과 북미권역 배터리 공급망 구축 위해 맞손 | 뉴스 | 현대자동차그룹",
-     "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb3VmMXhvaHk4VGtoWXJmZng4N19xUHVzd084bXk2ZlFrek1VeW5SYmtLajdYYjNZSFJpUkpFSThXbHdLZTRscFRPUGkxbXhfeC1EbnAtTEJ1QTlaU1BVRDBSOGc5Zjl1NG54RVdGc1pzNGRtUVlNOGdBVUZ2YjlLN2hJT01hYmJxeG90VVdRUktjOWRsQ1BtbU5FVWxYQQ?oc=5",
-     "s": "Hyundai Motor Group",
-     "d": "12-22 10:00"
+     "t": "SK온, 현대글로비스와 물류 협력 MOU 체결, 美 ESS 사업에 날개 단다",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPM2VQSl82c0o5dzdKWEJiaEREZTNfRm4wT2hFZGpGZDB6RU8xNjJKX0h5a1JqWmE1bkctT2RrRHBMeGZFN2M3S3o0VndGX21LVzJSVFFMUnpCQ1VRMDJpQzJ1VzRUOUQ5aHVDUFg2RGTSAXRBVV95cUxNWlIyamRBb2Mzd3k4Q3BsUVptaXc0OUVib3plMTVYQVhsNjUtMVlXUmIwSUZvM1BUUFM2YldlVkx6bEJsbnpoaG5xRm5uUEhCSkQzZDhZYUZwRjYtUmc4ejBrakZtU29XTHI0ODdtMm9xSjVrRA?oc=5",
+     "s": "플라스틱코리아",
+     "d": "12-24 02:03"
+    },
+    {
+     "t": "현대글로비스: 해운 수요 확대 + 로봇 기대감",
+     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhTl9CamxqaUpkT2dTU3Jva3d3U3ZOdXpRc0ItMEFoRHFVMTFHRjRkV3ZFa3J2MVp0dTFyWEhUMGRJd0JqNzd5NGh4V1pmd1pzY3JITUFBMEhVT2dEY1VkRHBKczJSc3FRLUt4NGkzRzBWWHRxWEJQZVF3WQ?oc=5",
+     "s": "데일리바이트",
+     "d": "12-24 14:23"
     }
    ],
-   "mcap": 175125,
+   "mcap": 175875,
    "hi52": 296000,
    "per": 10.1,
-   "pbr": 1.69
+   "pbr": 1.7
   },
   {
    "name": "지씨지놈",
    "code": "340450",
    "market": "코스닥",
-   "price": 14190,
-   "chg": 0.0,
-   "volx": 1.5,
+   "price": 14080,
+   "chg": -0.8,
+   "volx": 1.6,
    "f": [
     6,
     27,
     20,
     -2,
-    -34
+    -32
    ],
    "i": [
     -14,
@@ -183,19 +183,19 @@
     -32,
     1
    ],
-   "rsi": 65,
+   "rsi": 64,
    "macd": "약화",
-   "bb": 85,
+   "bb": 84,
    "ma": "정배열",
-   "ret5": 17.3,
-   "vol": 2711441,
-   "val": 376,
+   "ret5": 16.4,
+   "vol": 2746468,
+   "val": 381,
    "vol5": [
     551642,
     5962935,
     6689072,
     4179346,
-    2711441
+    2746468
    ],
    "d5": [
     "12/18",
@@ -204,7 +204,7 @@
     "12/23",
     "12/24"
    ],
-   "ma20": 11700,
+   "ma20": 11695,
    "score": 63,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -215,7 +215,7 @@
    "neg": [
     "MACD 상승 힘이 약해지는 중"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.5배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.6배입니다.",
    "news": [
     {
      "t": "지씨지놈 이어 루닛까지…대출 갚으려 지분 파는 코스닥 대주주들",
@@ -230,30 +230,30 @@
      "d": "12-24 08:28"
     },
     {
-     "t": "지씨지놈, 산전검사ㆍ암 조기선별검사로 해외시장 공략",
-     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9VUEJuTVBFdlVWc1M0dEFWWFdsR1dOb1pDeTNZcEE0R1hXa294SUs0MDJVTG9RaUpHak9YWTBEczVmcFZ1X2NmTlJSZEFsS0RwQjJQaE1fTXZHSVhtcGc4b3lIOGJtN2Et?oc=5",
-     "s": "의약뉴스",
-     "d": "12-22 12:09"
+     "t": "지씨지놈 1만4190원, 3분기 영업이익 9억원",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBHMkRnX2hTRHpKRFZGaEJKay1seW1xLWpJd0t1bnZUeWN0R0FNMGZRbkZZeWFKTTIwQzNlLXhpTTVpbURLQmRNZnRvYUNuSlNoVldxMXNpTXZaRGJQZXJJZDNLbDhXRTlndDNJclZ30gFyQVVfeXFMT1JZbDJkcmUyU0kzLW9zRjJuUWRYLW9WUE9hMlJReG1ZckV6ZmFGTjJwV2w1d0RLR3NxUHZzbWtBTHVzLWRON1VJcHhPRjJ1NlhhV0NoUXdWYWdneUdsMk9uVXRKYUd3am11NzFNRFJFRkN3?oc=5",
+     "s": "잡포스트",
+     "d": "12-23 16:08"
     }
    ],
-   "mcap": 3356,
+   "mcap": 3330,
    "hi52": 16470,
-   "per": -221.7,
-   "pbr": 8.39
+   "per": -220.0,
+   "pbr": 8.32
   },
   {
    "name": "현대차",
    "code": "005380",
    "market": "코스피",
-   "price": 325500,
-   "chg": 2.8,
-   "volx": 1.9,
+   "price": 326000,
+   "chg": 3.0,
+   "volx": 2.0,
    "f": [
     101,
     1004,
     -471,
     -148,
-    -41
+    -46
    ],
    "i": [
     202,
@@ -266,15 +266,15 @@
    "macd": "상승",
    "bb": 100,
    "ma": "20일선 위",
-   "ret5": 22.8,
-   "vol": 1266316,
-   "val": 4170,
+   "ret5": 23.0,
+   "vol": 1284936,
+   "val": 4230,
    "vol5": [
     649515,
     2311283,
     1536074,
     1078047,
-    1266316
+    1284936
    ],
    "d5": [
     "12/18",
@@ -283,36 +283,36 @@
     "12/23",
     "12/24"
    ],
-   "ma20": 281600,
-   "score": 54,
+   "ma20": 281625,
+   "score": 59,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
-    "거래량이 늘었음",
+    "거래량이 크게 늘었음",
     "MACD 상승 유지"
    ],
    "neg": [
     "RSI가 높아 단기 과열",
     "볼린저 상단에 붙어 있어 되돌림 가능"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.0배입니다.",
    "news": [
     {
-     "t": "美 신차 판매 증가분 70%가 하이브리드…현대차·기아 웃는다",
-     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBOaDQ5M1RLZlJBNFlCaEhEeHFaZS1kX3ZEZThYWVV3OWJPSlZXQ0M0VXJCMVpTS0FLTW1oLUE5Q2RXV1EtUEdwR2twQm5PN0VIWHF6bk0tRFN2QQ?oc=5",
-     "s": "파이낸셜뉴스",
-     "d": "12-24 16:14"
+     "t": "AI 인프라 투자 늘리는 현대차…새 먹거리 잡을까",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qc1J0WEI0RGlfWUgxWXhTOV9kVzVNX1dVVERIOWpBRXRhcXNlajdSMUpsYThjZGhWeDFMTjdoc2ZpMUk4Ri1rMjhDSGlDWllJb1dTM21qMmZ1R1l6emVDeHlzMUJBZDZJdEhTaA?oc=5",
+     "s": "비즈워치",
+     "d": "12-25 15:00"
     },
     {
-     "t": "'아틀라스' 새로운 영상 떴다…기대감에 현대차 32만원 돌파",
-     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBQTzRaV1VGMFlxMWpReFE1RXl0WVY0VFI2SW9ZVEFTMEI2SjVzQXBUVHJGS2JobzAyeDhaYmN5WVI5dFc0eDZhQjNjYUZYNXRaU0lQdnZlR0cwZw?oc=5",
+     "t": "실적 부진에도 주가 뛴 현대차그룹주, 현 시점 투자전략은",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EdkNVeEwwNXZSLThVc1hjZTloUm1yR3NRd3BUSFRfOFAxV1Zkb2UyRXBRcmpzWGtvMFc4NEMyWVkyRklTQ0NmNDctM1p0TUN5UGF4NnN1LVUtZw?oc=5",
      "s": "한국경제",
-     "d": "12-24 16:04"
+     "d": "12-25 17:00"
     },
     {
-     "t": "[특징주] 현대차그룹株, ‘CES 2027’ 기대감에 강세",
-     "u": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNXNGVWF4YkphRUFYcm9WME51LXJEMkR0am9OYTZBZDFTQnR4SDJuYmZmTTVPbl9YYWFMc3Y4d2J2RXozSmN6d002U01WMVNNTm85eFoxUnUyNDFYVTNQS0lraVQ0MUN1Uzl2QkN0ekZtX1VCTEZWc2RERENLWEhnLUV2WjZoeG9h0gGcAUFVX3lxTE9xNk53ZVRhTXVaRDVCbVQxM3ZPOEtnUVNBODlWeWliUFNFMEpneGVKeHNtRVRySGJyTXQ4eXBSeUpaNnRrM0N1cmtmQzFoXzJxd19DdURDS0tuLUJlN1Bkek1ZdHZsVkxYOU13QVZGcnkxVVlxeWN0dnVIYzdsSE1Tbnp6THkxQ0pndlRHQ3l5YlVpWVdKZTFtajdmbQ?oc=5",
-     "s": "Chosunbiz",
-     "d": "12-24 09:29"
+     "t": "현대차그룹, 올해 美 판매 190만대 첫 돌파 전망…4년 연속 최다 경신",
+     "u": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFAzSlFCWVFwNEtzMjJBOWw4OFBkVEFGenJEd085NWJxN1VFT215UzhNa3cwOTBRT0IwQWxkR2p5WEhYb1hOZHV0UVVyXzE1QQ?oc=5",
+     "s": "전자신문",
+     "d": "12-25 07:52"
     }
    ],
    "mcap": 663301,
@@ -324,15 +324,15 @@
    "name": "아주IB투자",
    "code": "027360",
    "market": "코스닥",
-   "price": 5180,
-   "chg": 25.7,
-   "volx": 8.0,
+   "price": 5090,
+   "chg": 23.5,
+   "volx": 8.2,
    "f": [
     -11,
     4,
     -8,
     -6,
-    48
+    50
    ],
    "i": [
     1,
@@ -341,19 +341,19 @@
     0,
     11
    ],
-   "rsi": 80,
+   "rsi": 79,
    "macd": "상승",
    "bb": 100,
    "ma": "정배열",
-   "ret5": 24.8,
-   "vol": 66484543,
-   "val": 3260,
+   "ret5": 22.7,
+   "vol": 68486821,
+   "val": 3363,
    "vol5": [
     4129717,
     3187807,
     3612116,
     18020331,
-    66484543
+    68486821
    ],
    "d5": [
     "12/18",
@@ -362,7 +362,7 @@
     "12/23",
     "12/24"
    ],
-   "ma20": 3603,
+   "ma20": 3599,
    "score": 44,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -375,7 +375,7 @@
     "볼린저 상단에 붙어 있어 되돌림 가능",
     "오늘 15% 이상 급등해 추격 매수 위험이 큼"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 8.0배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 8.2배입니다.",
    "news": [
     {
      "t": "[장중수급포착] 아주IB투자, 외국인/기관 동시 순매수… 주가 +19.17%",
@@ -390,16 +390,16 @@
      "d": "12-24 11:26"
     },
     {
-     "t": "아주IB투자 주가 19% 급등…스페이스X 스타십 성공, 투자수익으로 이어질까",
-     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9DV3RDYmdBbm5fR01XNHVwQm1ib18xX2Q3YXJqUjBQNkFGdjNMbV9wRXVBOVFzOFc0S3B3a0Z6aVBpQzBkMjVBVkdOQmEzYnVzZEd5MHFuX1ZNdTFYWWxGV0xHcm5FUDlla2dwNC0zU2p4UQ?oc=5",
-     "s": "톱스타뉴스",
-     "d": "12-24 13:47"
+     "t": "벤처 투자시장에 정책 훈풍…아주IB투자·미래에셋벤처투자 상승랠리",
+     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9uTW5wNlk4TWJ5TXkzYS1feHZ4VEg3RGI2c2NNZTJtbTV4bnlLRWFJQ3pwWG5HckgtckRNMkhlSlo3QzhEWllEaW9XZDNtTzBabU0xVFdHMHR6OVUtRkVNX21kYndrN05CSFNvRjR3ckNHVWPSAXdBVV95cUxQTU1UWUl6Vk9wV0l6cE55amVjUk1OdUJDZUFJTjkwNDN4OUFRaTNxdFVCS3ZwNE96QkJtY01kOFE5SFRaSkRFN0tGTjZPNXJwaVUxY0k4NmRGQW56aVhmNVByWnNIVkM3bDMwYzJ3bE42eG9RdndDdw?oc=5",
+     "s": "핀포인트뉴스",
+     "d": "12-24 09:06"
     }
    ],
-   "mcap": 6275,
+   "mcap": 6166,
    "hi52": 19950,
-   "per": 75.1,
-   "pbr": 2.33
+   "per": 73.8,
+   "pbr": 2.29
   }
  ]
 }
