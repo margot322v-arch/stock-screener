@@ -1,7 +1,7 @@
 {
  "sample": false,
  "date": "2026-12-24",
- "generated_at": "2026-12-26 11:28",
+ "generated_at": "2026-12-26 11:40",
  "items": [
   {
    "name": "한국가스공사",
@@ -49,11 +49,13 @@
    "f20": 240,
    "i20": 74,
    "str5": 50.5,
+   "vol20": 1.7,
    "stkf": 4,
    "stki": 2,
-   "score": 72,
+   "score": 77,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
+    "20일로 봐도 외국인·기관이 모두 순매수",
     "거래량이 늘었음",
     "RSI가 과열 없이 힘을 받는 구간",
     "MACD가 상승 전환"
@@ -86,12 +88,6 @@
      "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBiUXVxeF9PbnA1bmY1bEg3aUhma3FmcEhtenZDbFRIamxhNGNDTlI0N1JBaDJOYWZFMVN6bl9QNGxVRlRzektPUHhMV242Q1JWdlVJOThNeV9YSHozTjFqcDd5X3lGQTNr?oc=5",
      "s": "Dosya Haber",
      "d": "12-23 23:06"
-    },
-    {
-     "t": "한국가스공사, 대구·경북 10개 대학과 R&D ‘원팀’… 산학·지역 동반성장",
-     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBDSXFVVUYzeGJYdEpraWhRNGhBZVk4SWZfZ2d5b1RCN1lRZTRwdnJpMEVaVG1tUEV1MHhyRlk0cUprcDludGVDejZBOS12T1FRazg2RkcwMDJxbXEtbW5F?oc=5",
-     "s": "경상매일신문",
-     "d": "12-23 17:29"
     }
    ],
    "mcap": 34664,
@@ -145,11 +141,13 @@
    "f20": 640,
    "i20": 240,
    "str5": 19.9,
+   "vol20": 2.2,
    "stkf": 3,
    "stki": 0,
-   "score": 68,
+   "score": 73,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
+    "20일로 봐도 외국인·기관이 모두 순매수",
     "거래량이 늘었음",
     "RSI가 강세 구간",
     "MACD 상승 유지",
@@ -161,22 +159,10 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
    "news": [
     {
-     "t": "현대글로비스, 네덜란드 암스테르담항에 유럽 첫 단독 완성차 물류 허브 구축",
-     "u": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPR29HaXpmVHd6YzU0MmhzdFU2RE0zRHN5NHl6ek5HRVdZUHY2RXM3dG1yV3VaTUQzWjJwclU3a01BOE5BWV8yd2JnU2dseDRDRWw4WnZHblcySnJ2YlJOM0dJZXdUNTVnbzdYLURHM2xtNi1xR3pua0FaY1R4dnZROVRFbW9NU29lRC1hekRFS2wyOEdCR3R6LWQ2Skt2YTlySHFvdWZlWTRSYm9mSG1fVVJIblBWVnJVcng5cnBESHZjQVd4Wmp4bV9ROGx6LUFrcjFmb2tGQ3lSRElab3ppUVNxMno2cGxTQ0VuYUNlaHVYYmdnUTFfM2xRampBTFk4QzFiRGR3?oc=5",
-     "s": "다나와 자동차",
-     "d": "12-25 10:04"
-    },
-    {
      "t": "[마감분석] 현대글로비스 234,000원 마감, 1.08% 상승",
      "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QbVNHZkJyclJGYnpza3lLSFlzWnlwc0pNcElBNlFvaFE1aF9GVnJEdnp1SUVoYVdMYTBTZmhOM3ZfcXlnUjJ0UnVIVQ?oc=5",
      "s": "재경일보",
      "d": "12-24 16:40"
-    },
-    {
-     "t": "현대글로비스: 해운 수요 확대 + 로봇 기대감",
-     "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhTl9CamxqaUpkT2dTU3Jva3d3U3ZOdXpRc0ItMEFoRHFVMTFHRjRkV3ZFa3J2MVp0dTFyWEhUMGRJd0JqNzd5NGh4V1pmd1pzY3JITUFBMEhVT2dEY1VkRHBKczJSc3FRLUt4NGkzRzBWWHRxWEJQZVF3WQ?oc=5",
-     "s": "데일리바이트",
-     "d": "12-24 14:23"
     },
     {
      "t": "현대글로비스, 그룹 생산기지 재편에 글로벌 물류 다각화",
@@ -189,6 +175,18 @@
      "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1yUWduM2pFMmxNRXg5VV83OUZSRmVMLWJRb3VvR0FlUmNvTFRpZmNrTVlnZGZfMHhQLU1ZT00xblMtMnctUHlrUk11ekRKRUJ0ZWc0ZUc0OGJoazB5SkFPN1ZKMGlNMG9pR0tXUDdzX0dMU0Rr?oc=5",
      "s": "아시아뉴스통신",
      "d": "12-24 09:39"
+    },
+    {
+     "t": "현대차그룹, 완성차 생산기지 재편에…현대글로비스 '中 수출·종합물류'로 새 돌파구",
+     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBibXZNTGRvSnJ5eVZiVktOMjA2YktrcWc0OEFsNERkSy1qcHIyeXIzY3JWXzBVeXBUdGk4UXlFdG9BbENsQTJyd2xNY1F2T3hSa3g4Z0JjOWhrb0dXVWVyMtIBeEFVX3lxTE96NV94N0MtNVU1STlfZlU0REVwcjExckhQUFZVXzJpNWVIM2R5dVNSNVk5Z2hwSEpIdVhuZnowREx0bnYtb014UlVjZDNCVmZMZFEwWXdKYi1YZ2cyOUk0TDVfUnlTNnZYajB3Y1Z1WFpLTFVxS21XNw?oc=5",
+     "s": "뉴시스",
+     "d": "12-24 06:00"
+    },
+    {
+     "t": "현대글로비스 주가 3,500원 상승 후 장마감",
+     "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE90MVctbUZOZkNWNzN4YVBsRDJqc2VRUU5CZ2J1a09TMGxnb0YwY3pSeWJuMlR4ai1IaUZ4dVdhZWxOaWctT0lOeWw2bmVULWxid2dPRzd4NGRDcDh0ZGVqbjduQUVNNWQzLWt0VGE1VlhvUEJN?oc=5",
+     "s": "아시아뉴스통신",
+     "d": "12-23 15:54"
     }
    ],
    "mcap": 175875,
@@ -242,11 +240,13 @@
    "f20": 56,
    "i20": 7,
    "str5": 0.7,
+   "vol20": 10.5,
    "stkf": 0,
    "stki": 1,
-   "score": 63,
+   "score": 68,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
+    "20일로 봐도 외국인·기관이 모두 순매수",
     "거래량이 늘었음",
     "RSI가 강세 구간",
     "이동평균선이 상승 흐름"
@@ -338,9 +338,10 @@
    "f20": -307,
    "i20": 1596,
    "str5": 9.9,
+   "vol20": 3.8,
    "stkf": 0,
    "stki": 5,
-   "score": 59,
+   "score": 54,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
     "거래량이 크게 늘었음",
@@ -371,16 +372,16 @@
      "d": "12-26 06:17"
     },
     {
-     "t": "아틀라스, 텀블링 안하고 작업한다…현대차 다시 'CES 랠리'[종목현미경]",
-     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9US1JUeHFTQlVMSTkyeTNibnNXYWFvZ2l0azZLMlBianNhN2E2TGxKc1NBenBzeUNkelhjcFo2UjVfUWJ4SDNETnJyZlVldTJ2TWpDVzV4X1VqTzVaZlBv?oc=5",
-     "s": "뉴스1",
-     "d": "12-26 06:00"
+     "t": "실적 부진에도 주가 뛴 현대차그룹주, 현 시점 투자전략은",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9EdkNVeEwwNXZSLThVc1hjZTloUm1yR3NRd3BUSFRfOFAxV1Zkb2UyRXBRcmpzWGtvMFc4NEMyWVkyRklTQ0NmNDctM1p0TUN5UGF4NnN1LVUtZw?oc=5",
+     "s": "한국경제",
+     "d": "12-25 17:00"
     },
     {
-     "t": "[경제 헤드라인] 삼성전자·SK하이닉스 주춤할 때 79% 뛰었다…현대차그룹주 더 오를까",
-     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nN0FJZ0QwNWRwbE1BMHVIWlBVRDc2X2d2VnlXQUhuNE12ckxtcjVjUXZzVUNhdFJWaTUycVRkMWh6OWdFZ1RwN2lZZ1J3Q2txUUdQTzF4NUhGVlpkVDBySkJNLVpJOVlOVDdzN2NB?oc=5",
-     "s": "데일리25",
-     "d": "12-26 00:30"
+     "t": "AI 인프라 투자 늘리는 현대차…새 먹거리 잡을까",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5qc1J0WEI0RGlfWUgxWXhTOV9kVzVNX1dVVERIOWpBRXRhcXNlajdSMUpsYThjZGhWeDFMTjdoc2ZpMUk4Ri1rMjhDSGlDWllJb1dTM21qMmZ1R1l6emVDeHlzMUJBZDZJdEhTaA?oc=5",
+     "s": "비즈워치",
+     "d": "12-25 15:00"
     }
    ],
    "mcap": 663301,
@@ -434,9 +435,10 @@
    "f20": -145,
    "i20": 157,
    "str5": 0.9,
+   "vol20": 6.9,
    "stkf": 1,
    "stki": 2,
-   "score": 44,
+   "score": 39,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
     "거래량이 크게 늘었음",
@@ -486,5 +488,23 @@
    "per": 73.8,
    "pbr": 2.29
   }
- ]
+ ],
+ "market": {
+  "코스피": {
+   "close": 5246.43,
+   "gap20": 0.7,
+   "chg": 0.4,
+   "ret5": 1.8,
+   "above": true,
+   "date": "20261224"
+  },
+  "코스닥": {
+   "close": 737.23,
+   "gap20": 0.6,
+   "chg": -0.4,
+   "ret5": -0.8,
+   "above": true,
+   "date": "20261224"
+  }
+ }
 }
