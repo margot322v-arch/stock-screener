@@ -170,6 +170,41 @@ def quote_fields(o):
     }
 
 
+def market_status(today):
+    """코스피·코스닥 지수가 20일선 위인지, 최근 흐름은 어떤지 계산합니다."""
+    res = {}
+    start = (today - dt.timedelta(days=130)).strftime("%Y%m%d")
+    for code, name in (("0001", "코스피"), ("1001", "코스닥")):
+        j = call(
+            "/uapi/domestic-stock/v1/quotations/inquire-daily-indexchartprice",
+            "FHKUP03500100",
+            {
+                "FID_COND_MRKT_DIV_CODE": "U",
+                "FID_INPUT_ISCD": code,
+                "FID_INPUT_DATE_1": start,
+                "FID_INPUT_DATE_2": today.strftime("%Y%m%d"),
+                "FID_PERIOD_DIV_CODE": "D",
+            },
+        )
+        rows = sorted(
+            [r for r in ((j or {}).get("output2", []) or []) if r.get("stck_bsop_date") and to_num(r.get("bstp_nmix_prpr")) > 0],
+            key=lambda r: r["stck_bsop_date"],
+        )
+        if len(rows) < 21:
+            continue
+        closes = [to_num(r["bstp_nmix_prpr"]) for r in rows]
+        ma20 = sma(closes, 20)
+        res[name] = {
+            "close": round(closes[-1], 2),
+            "gap20": round((closes[-1] / ma20 - 1) * 100.0, 1),
+            "chg": round((closes[-1] / closes[-2] - 1) * 100.0, 1),
+            "ret5": round((closes[-1] / closes[-6] - 1) * 100.0, 1),
+            "above": closes[-1] > ma20,
+            "date": rows[-1]["stck_bsop_date"],
+        }
+    return res
+
+
 def fetch_chart(code, today):
     start = (today - dt.timedelta(days=170)).strftime("%Y%m%d")
     end = today.strftime("%Y%m%d")
@@ -191,14 +226,21 @@ def fetch_chart(code, today):
 
 
 # ---------------------------------------------------------------- 관련 뉴스 (제목과 링크만)
-FIN_WORDS = ("주가", "증시", "실적", "공시", "수주", "목표가", "매출", "영업이익", "투자", "주식", "코스피", "코스닥",
-             "상승", "하락", "급등", "급락", "배당", "계약", "인수", "상장", "증권", "리포트", "외국인", "기관", "공급")
-NOISE_WORDS = ("KBL", "프로농구", "농구", "프로배구", "배구", "K리그", "축구", "야구", "KBO", "연승", "연패", "우승", "선수", "감독", "프리뷰")
+FIN_WORDS = ("주가", "증시", "실적", "공시", "수주", "목표가", "목표주가", "매출", "영업이익", "순이익", "투자", "주식", "코스피", "코스닥",
+             "상승", "하락", "급등", "급락", "배당", "계약", "체결", "인수", "합병", "상장", "증권", "리포트", "외국인", "기관",
+             "공급", "수출", "생산", "증설", "신제품", "출시", "개발", "임상", "허가", "승인", "흑자", "적자", "자사주", "증자",
+             "협약", "MOU", "낙찰", "선정", "사업", "전망", "시총", "매수", "매도", "정부", "규제")
+STRONG_WORDS = ("주가", "증시", "실적", "공시", "목표가", "목표주가", "주식", "코스피", "코스닥", "영업이익", "매출", "순이익")
+NOISE_WORDS = ("KBL", "프로농구", "농구", "프로배구", "배구", "K리그", "축구", "야구", "KBO", "연승", "연패", "우승", "선수", "감독", "프리뷰", "경기")
 
 
-def _is_noise(title):
-    """종목명과 같은 이름의 스포츠팀 기사처럼, 주식과 상관없어 보이는 제목을 걸러냅니다."""
-    return any(w in title for w in NOISE_WORDS) and not any(w in title for w in FIN_WORDS)
+def _is_relevant(title):
+    """종목명이 들어 있어도 주식·기업 소식이 아닌 제목(스포츠 등)은 버립니다."""
+    if not any(w in title for w in FIN_WORDS):
+        return False
+    if any(w in title for w in NOISE_WORDS) and not any(w in title for w in STRONG_WORDS):
+        return False
+    return True
 
 
 def _parse_rss(content, name, bing=False):
@@ -256,7 +298,7 @@ def fetch_news(name, limit=5):
                 log("빙 뉴스 조회 실패. HTTP", r.status_code)
         except Exception as e:
             log("빙 뉴스 조회 실패:", type(e).__name__)
-    named = [x for x in rows if name in x["t"] and not _is_noise(x["t"])]
+    named = [x for x in rows if name in x["t"] and _is_relevant(x["t"])]
     pick, seen = [], set()
     for x in sorted(named, key=lambda x: -x["ts"]):
         key = x["t"][:18]
@@ -397,13 +439,21 @@ def score(s):
     fs, is_ = sum(s["f"]), sum(s["i"])
     all_buy = all(v > 0 for v in s["f"]) and all(v > 0 for v in s["i"])
     if fs > 0 and is_ > 0:
-        n += 25
+        n += 20
         pos.append("외국인과 기관이 함께 사고 있음")
     else:
         neg.append("외국인·기관 수급이 한쪽에 치우침")
     if all_buy:
-        n += 10
+        n += 5
         pos.append("5일 내내 순매수")
+    f20, i20 = s.get("f20"), s.get("i20")
+    if f20 is not None and i20 is not None:
+        if f20 > 0 and i20 > 0:
+            n += 10
+            pos.append("20일로 봐도 외국인·기관이 모두 순매수")
+        elif f20 + i20 < 0:
+            n -= 10
+            neg.append("20일 기준으로는 순매도라 5일 매수가 일시적일 수 있음")
     if s["volx"] >= 2:
         n += 15
         pos.append("거래량이 크게 늘었음")
@@ -510,6 +560,8 @@ def analyze(code, meta, inv_rows, out1, chart_rows):
                 break
         return n_
 
+    daily = [(closes[k] / closes[k - 1] - 1) * 100.0 for k in range(len(closes) - 20, len(closes))]
+    vol20 = round((sum((x - sum(daily) / 20.0) ** 2 for x in daily) / 20.0) ** 0.5, 1)  # 20일 하루 등락폭(표준편차, %)
     val5 = sum(valmap.get(r["stck_bsop_date"], 0) for r in inv5) / 1e8   # 최근 5일 거래대금(억원)
     str5 = round((sum(f) + sum(i)) / val5 * 100.0, 1) if val5 > 0 else None  # 5일 순매수금 / 5일 거래대금(%)
     avg_vol20 = sum(vols[-21:-1]) / 20.0
@@ -559,6 +611,7 @@ def analyze(code, meta, inv_rows, out1, chart_rows):
         "f20": f20,
         "i20": i20,
         "str5": str5,
+        "vol20": vol20,
         "stkf": streak("frgn_ntby_tr_pbmn"),
         "stki": streak("orgn_ntby_tr_pbmn"),
     }
@@ -631,6 +684,7 @@ def main():
         "date": "%s-%s-%s" % (asof[:4], asof[4:6], asof[6:]) if asof else today.isoformat(),
         "generated_at": kst_now.strftime("%Y-%m-%d %H:%M"),
         "items": [{k: v for k, v in s.items() if k not in ("asof",)} for s in top],
+        "market": market_status(today),
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8") as fp:
