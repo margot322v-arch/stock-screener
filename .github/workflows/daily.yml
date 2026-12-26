@@ -17,6 +17,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: 토큰 캐시 불러오기
+        uses: actions/cache@v4
+        with:
+          path: .kis_token.json
+          key: kis-token-${{ github.run_id }}
+          restore-keys: kis-token-
       - name: 종목 선정
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
@@ -27,5 +33,5 @@ jobs:
         run: |
           git config user.name "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
-          git add docs/data.json
+          git add docs
           git diff --cached --quiet || (git commit -m "update data" && git push)
