@@ -1,7 +1,7 @@
 {
  "sample": false,
  "date": "2026-12-24",
- "generated_at": "2026-12-26 11:19",
+ "generated_at": "2026-12-26 11:28",
  "items": [
   {
    "name": "한국가스공사",
@@ -46,6 +46,11 @@
     "12/24"
    ],
    "ma20": 36228,
+   "f20": 240,
+   "i20": 74,
+   "str5": 50.5,
+   "stkf": 4,
+   "stki": 2,
    "score": 72,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -59,22 +64,34 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.7배입니다.",
    "news": [
     {
-     "t": "[프로농구 창원전적] 한국가스공사 77-72 LG",
-     "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04MHJOUGgxaWFUWHJjelRmT2VvMUxHdGlqNFdfUG9zS3RYZkN1a0RSSTkzN0NvQk1aSWhNVTJsZUJzSjVaUWhpWU5JcTZzSy1TZHFHUUlxRjZQRGfSAWBBVV95cUxONVp0QmotNV9ETTBCTmNQcGdaLXZ0clVIVUE0VTFRZVZzMktJSWpWV3NmaXc5RVlXUk1LWFpmVldBbDNpbl8wVll1UXVhTmJQdzRmbUk0cXNpVDRzNVU0MWE?oc=5",
-     "s": "연합뉴스",
-     "d": "12-25 16:00"
+     "t": "한국가스공사, 모잠비크 Rovuma LNG 사업 참여 관련 보도 해명",
+     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE5GY0htekdRWGZiVENsal8wbUowVXNXQm5hYlFmZ1VnZFcwNDJlaldQSm1GZHVPSWs1d0JuVUctWUtzQ1RXU1JmU2hSZGtWcTZsM1lOQWgzckNvMFNPdmFjdVRmTjlhcUFjY1FOZmVISjNBQQ?oc=5",
+     "s": "톱스타뉴스",
+     "d": "12-24 09:16"
     },
     {
-     "t": "한국가스공사 이주영 활약에 대구 팬들 웃는다",
-     "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9lcE1NQl9zMkRJcjloU0V6YXFielZJV1EwdlBMWXZ5M3kzMElMZl80VVR5YzQ4aVlmMTMtUjdtMkdRQkp1Y0h4YXNucERwSDlaX3o5NVo2OVNyX2lWc1hrYng2dHpob05wNklxNEtVTUNqNkt0b1RuUUt1RnRKQdIBdEFVX3lxTFBQWWstY0FsRFh3TzY0d0RSNTRZRnFHcVZHcU9NRVVIRzAwQ25VdUM2N3hkOXZpYVFqbjVLbUh3VWFsdDBoTTJISC1tRElDYVVoc1dKTm1BQUR4VmVXOE9JUUZPR3FySFM5S1NlNkQ2UGtUdWJU?oc=5",
-     "s": "오마이스타",
-     "d": "12-26 10:06"
+     "t": "한국가스공사, 로부마 LNG 사업 참여 타당성 검토…3개월 내 재공시",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1qVWJ6Q3NPajY2ZElaXzBqVDc1a3FZRnRpaGFYc2tYQzduSGtXWmVHR0s3Z3kyejd6WWdja3dRVjVjTWd3aXhCLXhXZGZTYVZVd0VKVW5qMk9yc2lqei01ZXBOQmlBaU5nZl9QMA?oc=5",
+     "s": "파이낸스투데이",
+     "d": "12-24 09:16"
     },
     {
-     "t": "한국가스공사, LG 꺾고 시즌 3전 전승…신인 이주영 29점 맹활약",
-     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00czd1bUU2TXRLeklrWTBMaXlqU0ZvaUdjbm00M0Rlb2hUWE5lQ1o3Z3pqTDA0S1I2a05Zd1pXaGZvTWM0aFRnOUtTYjNQVGd5SHJWbnhxdzE0WG9ZVXZaUdIBeEFVX3lxTFBPZ2NwUTZEd3B1cDFNZEhqZ2ZOU0hTb2c5bHg1Qm9Tc0NOR0FicU5VdEJfZUs2NnpzLVF6Ti1DOHMzblVaM3gxemJsUWtWR0tGLXlTV2ZGTnIxem1mUWo3bU9CaGVTbUpYV1JmNU9Taml0d2w3YnZsRg?oc=5",
-     "s": "뉴시스",
-     "d": "12-25 16:16"
+     "t": "한국가스공사 수당 줄인다더니…1인 실적수당 47.5% 급증",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9Mb2xycF9PM3F4TVQ2R1l1YngzLXdoMldoMExQVjlCZFJUd05VOXFqWUVRaHl4dnMwbXY0RG5qZ0xNVnRFWmszTzN4d1MtQVZiN2xKb1dQZHE1dDdnUkh2OWN4VnFfWjkteTZ1bQ?oc=5",
+     "s": "센머니",
+     "d": "12-24 00:47"
+    },
+    {
+     "t": "국립경국대·한국가스공사, 대구·경북 9개 대학과 에너지 R&D 협약",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBiUXVxeF9PbnA1bmY1bEg3aUhma3FmcEhtenZDbFRIamxhNGNDTlI0N1JBaDJOYWZFMVN6bl9QNGxVRlRzektPUHhMV242Q1JWdlVJOThNeV9YSHozTjFqcDd5X3lGQTNr?oc=5",
+     "s": "Dosya Haber",
+     "d": "12-23 23:06"
+    },
+    {
+     "t": "한국가스공사, 대구·경북 10개 대학과 R&D ‘원팀’… 산학·지역 동반성장",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBDSXFVVUYzeGJYdEpraWhRNGhBZVk4SWZfZ2d5b1RCN1lRZTRwdnJpMEVaVG1tUEV1MHhyRlk0cUprcDludGVDejZBOS12T1FRazg2RkcwMDJxbXEtbW5F?oc=5",
+     "s": "경상매일신문",
+     "d": "12-23 17:29"
     }
    ],
    "mcap": 34664,
@@ -125,6 +142,11 @@
     "12/24"
    ],
    "ma20": 216025,
+   "f20": 640,
+   "i20": 240,
+   "str5": 19.9,
+   "stkf": 3,
+   "stki": 0,
    "score": 68,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -139,22 +161,34 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.9배입니다.",
    "news": [
     {
-     "t": "현대글로비스, 그룹 생산기지 재편에 글로벌 물류 다각화",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DOEpUOGFNWUJsS2luNXhJSXZicHVsd044bFpweHJ2WVhCU2tLbTc2VDMxVHk4RjJLSjBtVHg1QkRzQXpOcFdfQkpJdW8tWk50YWt6aWFpdGk0NHQ3VmFZWVNTS0wxYjI2Sm9WZw?oc=5",
-     "s": "스페셜경제",
-     "d": "12-24 10:53"
+     "t": "현대글로비스, 네덜란드 암스테르담항에 유럽 첫 단독 완성차 물류 허브 구축",
+     "u": "https://news.google.com/rss/articles/CBMihgJBVV95cUxPR29HaXpmVHd6YzU0MmhzdFU2RE0zRHN5NHl6ek5HRVdZUHY2RXM3dG1yV3VaTUQzWjJwclU3a01BOE5BWV8yd2JnU2dseDRDRWw4WnZHblcySnJ2YlJOM0dJZXdUNTVnbzdYLURHM2xtNi1xR3pua0FaY1R4dnZROVRFbW9NU29lRC1hekRFS2wyOEdCR3R6LWQ2Skt2YTlySHFvdWZlWTRSYm9mSG1fVVJIblBWVnJVcng5cnBESHZjQVd4Wmp4bV9ROGx6LUFrcjFmb2tGQ3lSRElab3ppUVNxMno2cGxTQ0VuYUNlaHVYYmdnUTFfM2xRampBTFk4QzFiRGR3?oc=5",
+     "s": "다나와 자동차",
+     "d": "12-25 10:04"
     },
     {
-     "t": "현대차그룹, 완성차 생산기지 재편에…현대글로비스 '中 수출·종합물류'로 새 돌파구",
-     "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBibXZNTGRvSnJ5eVZiVktOMjA2YktrcWc0OEFsNERkSy1qcHIyeXIzY3JWXzBVeXBUdGk4UXlFdG9BbENsQTJyd2xNY1F2T3hSa3g4Z0JjOWhrb0dXVWVyMtIBeEFVX3lxTE96NV94N0MtNVU1STlfZlU0REVwcjExckhQUFZVXzJpNWVIM2R5dVNSNVk5Z2hwSEpIdVhuZnowREx0bnYtb014UlVjZDNCVmZMZFEwWXdKYi1YZ2cyOUk0TDVfUnlTNnZYajB3Y1Z1WFpLTFVxS21XNw?oc=5",
-     "s": "뉴시스",
-     "d": "12-24 06:00"
+     "t": "[마감분석] 현대글로비스 234,000원 마감, 1.08% 상승",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5QbVNHZkJyclJGYnpza3lLSFlzWnlwc0pNcElBNlFvaFE1aF9GVnJEdnp1SUVoYVdMYTBTZmhOM3ZfcXlnUjJ0UnVIVQ?oc=5",
+     "s": "재경일보",
+     "d": "12-24 16:40"
     },
     {
      "t": "현대글로비스: 해운 수요 확대 + 로봇 기대감",
      "u": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhTl9CamxqaUpkT2dTU3Jva3d3U3ZOdXpRc0ItMEFoRHFVMTFHRjRkV3ZFa3J2MVp0dTFyWEhUMGRJd0JqNzd5NGh4V1pmd1pzY3JITUFBMEhVT2dEY1VkRHBKczJSc3FRLUt4NGkzRzBWWHRxWEJQZVF3WQ?oc=5",
      "s": "데일리바이트",
      "d": "12-24 14:23"
+    },
+    {
+     "t": "현대글로비스, 그룹 생산기지 재편에 글로벌 물류 다각화",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DOEpUOGFNWUJsS2luNXhJSXZicHVsd044bFpweHJ2WVhCU2tLbTc2VDMxVHk4RjJLSjBtVHg1QkRzQXpOcFdfQkpJdW8tWk50YWt6aWFpdGk0NHQ3VmFZWVNTS0wxYjI2Sm9WZw?oc=5",
+     "s": "스페셜경제",
+     "d": "12-24 10:53"
+    },
+    {
+     "t": "현대글로비스 주가 상승 중",
+     "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1yUWduM2pFMmxNRXg5VV83OUZSRmVMLWJRb3VvR0FlUmNvTFRpZmNrTVlnZGZfMHhQLU1ZT00xblMtMnctUHlrUk11ekRKRUJ0ZWc0ZUc0OGJoazB5SkFPN1ZKMGlNMG9pR0tXUDdzX0dMU0Rr?oc=5",
+     "s": "아시아뉴스통신",
+     "d": "12-24 09:39"
     }
    ],
    "mcap": 175875,
@@ -205,6 +239,11 @@
     "12/24"
    ],
    "ma20": 11695,
+   "f20": 56,
+   "i20": 7,
+   "str5": 0.7,
+   "stkf": 0,
+   "stki": 1,
    "score": 63,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -217,6 +256,12 @@
    ],
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.6배입니다.",
    "news": [
+    {
+     "t": "지씨지놈 6%대 하락세… 장중 1만 3300원 기록",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9ZV1Jnd3RORGNkZXRSRTYzR0p3MWtFUkFUOXBWWlBmM0otYmlNeU1ua1BCbkJvU19rLVVMTS03Zkk4V1ktZXpvNVZnUQ?oc=5",
+     "s": "재경일보",
+     "d": "12-24 10:26"
+    },
     {
      "t": "지씨지놈 이어 루닛까지…대출 갚으려 지분 파는 코스닥 대주주들",
      "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBTclBCR2ItR0RvOGJvNVdLZEhhX1dLcnBQdGJQc2czWlAySzVHcjN4QjUtMmc5ejltLXhoTjVRMnd1UUtXODUxM2pSYjBwWEpkVUlReWg5UF9xeVRveDZJa2luX0pVc3Z0REdz?oc=5",
@@ -234,6 +279,12 @@
      "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBHMkRnX2hTRHpKRFZGaEJKay1seW1xLWpJd0t1bnZUeWN0R0FNMGZRbkZZeWFKTTIwQzNlLXhpTTVpbURLQmRNZnRvYUNuSlNoVldxMXNpTXZaRGJQZXJJZDNLbDhXRTlndDNJclZ30gFyQVVfeXFMT1JZbDJkcmUyU0kzLW9zRjJuUWRYLW9WUE9hMlJReG1ZckV6ZmFGTjJwV2w1d0RLR3NxUHZzbWtBTHVzLWRON1VJcHhPRjJ1NlhhV0NoUXdWYWdneUdsMk9uVXRKYUd3am11NzFNRFJFRkN3?oc=5",
      "s": "잡포스트",
      "d": "12-23 16:08"
+    },
+    {
+     "t": "지씨지놈, 1만 4천 원대로 하락하며 9.96% 마감",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1PMzhhdXdWTk9EcTlPbVlRdFE2MkdBdkNfcndmZEFnbGN0bHVHSHNPMHNXVmJ0UU8xQWxDcXVYLURCZW9xUkNMWmgxaw?oc=5",
+     "s": "재경일보",
+     "d": "12-23 15:51"
     }
    ],
    "mcap": 3330,
@@ -284,6 +335,11 @@
     "12/24"
    ],
    "ma20": 281625,
+   "f20": -307,
+   "i20": 1596,
+   "str5": 9.9,
+   "stkf": 0,
+   "stki": 5,
    "score": 59,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -297,22 +353,34 @@
    "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.0배입니다.",
    "news": [
     {
-     "t": "현대차, 동남아 전담 본부 신설…현지 생산·판매 전략 고도화",
-     "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE44SjNPUzFCVllhbk9Mc1NPcWdYbGY0akg3VVNvWFFpdUN3M2xLekhhNGJnWEprMlBuZ3o4cDMtZTZKTlBNM0I5bWtvOWxBUFhRamV2dTRaRlhvOGd6MVF2MklNUzJZQQ?oc=5",
-     "s": "PRESS9",
-     "d": "12-26 09:00"
+     "t": "삼전닉스 주춤하자 현대차 펄펄…자동차 아닌 로봇이 띄운 주가 [주간 증시해설서]",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE00X3lBZWl2akpHcTNpaGNZb0xidUpwb2NVRDhmY0hoQmNvY0ZheE9OclZXaWlPUnhwWHBsZ3l3NkVaZnZYVFI3bGdOWnAxT3M0c2xraW9IUUxqYk9LajAtSzYwb3RfTGg3dHJ1TXFn?oc=5",
+     "s": "더스쿠프",
+     "d": "12-26 10:05"
     },
     {
-     "t": "[현대차, 시대를 달리다③] 인류를 위한 진보, 피지컬 AI로 잇다",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1hZnNVd3JsY0U0bml3ZGVXa1lzcHRBSzFRZmVRaTVQZG9KNHZNV1lRa0tHSGJrWW1xc245OERkc0hqeEZCX1ZwNEVSQThZTksyNVRXcUZPc1JVZWdvbjZPWE9oaGU0SmlRbl800gFvQVVfeXFMUFhEdmk0UXBvNGFGSk15M1lueFVseTVlUS10QjdGM2l2YXFsOE12eUE3YzM0VlhJX3dnTjJCZ1NKenBYOGZFR0xfNEQ2T3VkQTdwelRQcTBHS2Rwb2w3OTFFSFZkd0RLNDdSM1RreWVV?oc=5",
-     "s": "투데이신문",
-     "d": "12-26 09:00"
+     "t": "12월 4주차 현대차 주가 32만6000원 상승 마감",
+     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBQQzBvNkZDTmpzbDBSZzBFUEdfY21SOGZMckpDcUZSVFR1Vm1BZ3otTVR6ZjBtTU15QWlvaXFHRmVwNVlib2JTbGU4STAycncxcFBwbGV1SWF6aUI2SGxVWG82bTBiUS1xU1ZjSVdJY3JvZw?oc=5",
+     "s": "중앙이코노미뉴스",
+     "d": "12-26 07:30"
     },
     {
-     "t": "로봇·자율주행에 미래 건 현대차그룹…정의선 2년 연속 CES행에 쏠리는 눈",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1BNFJsNlpDdGJPTU5WMGNDS0hkZkZ5TFlWT3Qwc29NMG5maEpvRGM4SllQdC1hMFU5ZDVadE93UEo2Y2hvV3lGcmRGNEFOXzI2R0pEMldzd3VEeVhJLVJMZm9kWEE?oc=5",
-     "s": "디지털데일리",
-     "d": "12-26 10:00"
+     "t": "현대차, 보조금 한 푼 없이 체코 전기차 공장에 1.2조원 투자",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0YzA5WFZHM0t5Rl9KZUZwUGU1YlRIUm1FbDQwemtTSXpIQlF1ZURleksxVHRnQXRxR1Q3N1NHYTg5WjFHZXY3QkJrWXpQY2RVVmZHdW1ZWDlHVjBFYTRLa08xT0FMZ1F2TnJXcVdENTc?oc=5",
+     "s": "리드경제",
+     "d": "12-26 06:17"
+    },
+    {
+     "t": "아틀라스, 텀블링 안하고 작업한다…현대차 다시 'CES 랠리'[종목현미경]",
+     "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9US1JUeHFTQlVMSTkyeTNibnNXYWFvZ2l0azZLMlBianNhN2E2TGxKc1NBenBzeUNkelhjcFo2UjVfUWJ4SDNETnJyZlVldTJ2TWpDVzV4X1VqTzVaZlBv?oc=5",
+     "s": "뉴스1",
+     "d": "12-26 06:00"
+    },
+    {
+     "t": "[경제 헤드라인] 삼성전자·SK하이닉스 주춤할 때 79% 뛰었다…현대차그룹주 더 오를까",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nN0FJZ0QwNWRwbE1BMHVIWlBVRDc2X2d2VnlXQUhuNE12ckxtcjVjUXZzVUNhdFJWaTUycVRkMWh6OWdFZ1RwN2lZZ1J3Q2txUUdQTzF4NUhGVlpkVDBySkJNLVpJOVlOVDdzN2NB?oc=5",
+     "s": "데일리25",
+     "d": "12-26 00:30"
     }
    ],
    "mcap": 663301,
@@ -363,6 +431,11 @@
     "12/24"
    ],
    "ma20": 3599,
+   "f20": -145,
+   "i20": 157,
+   "str5": 0.9,
+   "stkf": 1,
+   "stki": 2,
    "score": 44,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
@@ -384,16 +457,28 @@
      "d": "12-26 08:09"
     },
     {
-     "t": "[장중수급포착] 아주IB투자, 외국인/기관 동시 순매수… 주가 +19.17%",
-     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5iZzBPR21YMld0R1d0aVZFckVtb05MdWxkUk1jeWFoUkhWNlVGU3JRYmZMZmtJTkVyMlZGU0VQTkZ6cFNaNU1hQXVVNVFBdUF0NE9UdEQtWjU5dnhL?oc=5",
-     "s": "뉴스핌",
-     "d": "12-24 10:16"
+     "t": "아주IB투자 주가, 6.2배 거래량 폭증에 급등",
+     "u": "https://news.google.com/rss/articles/CBMijgJBVV95cUxOdG1OS1ZZZHZtaWc5ZnRaSzFfbE0zVTJDSkFmVTJBbHJ5Z2NscG1yclVQUEg1bW9CTmg5ZTF2QWJCOFF1UmNub3J1VWhkUFBqbm9sWEQ0OTV4M3F5UUNDeEpMUGNxak9wMVgyRlJjUjZWUV9GSThCREo0cTREbjQ4NFRlRjBIcjM2QllrRUwxbmticzUtMTE5dlZvTlZJcjRTRGxreDhsSmZUbXRMczdIdlJ4YkVyMEt5UWZfNWJGNDVkWTlBMkVkVXJ3X0dnWW1WV1VlR2M5Nl9PNk11eEJ2Um55MGllWlJET3VONThLQ0pON0FWRFRadF92UnlGdEg4NmN3M1lMVFJYZmo5VUE?oc=5",
+     "s": "티스토리",
+     "d": "12-25 08:06"
     },
     {
-     "t": "[특징주] 외국인 화신정공·기관 삼성전자 순매수…아주IB투자 동반 매수",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDTDNHdnRuaE5iVWNKcjh5aHpxX2txWGRYVVdNcUItOUtHelRBdVYxM0ViNW1uUGFPZmczZldFS2ZjNGp6QmJEMDV2aUJoRWNHT0hoYUhnMUpRZ2ctV0wxbV9EVHlJcEhiSkE?oc=5",
-     "s": "뉴스티앤티",
-     "d": "12-24 11:26"
+     "t": "[종목상담 주식민원처리반] 스페이스X, 발사체 회수 성공 AI 사업 확대 기대 '아주IB투자'",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBtQk02RjZYUHZvNzc5VEV0RXVnTnhiOFVybThXeE00MXNkNW5YZGJ1VUQxZWFJNG1OLVNlU0VnbERJQWRXeVBQaVVtcEdBTzJMSG9aeUZmSXJkLVpOSlFfenlFSGFnZDZ20gFuQVVfeXFMTzJWb21TZEVmN1ZjdUFZZGpLdE9uX3QtU2pLcFdXblpXWm5VczBMUFJ4a1NvSkplVm11Vi1aUlF4YXhWVHRyWHJnR2xVUjlOd3BlUkhyQWRWajVudGUtaFRqbmR5RWRwSF96ZEs2b2c?oc=5",
+     "s": "머니투데이",
+     "d": "12-24 19:05"
+    },
+    {
+     "t": "[오늘의 특징주] LG씨엔에스·아주IB투자·지니언스",
+     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8wcUwya1NyQ1B2d0hGNEZ5WHdsVDJsX0dwckQ1SXZ3MkhvVGF1dExNZ2JZNmtTV2NETzJLbzZIUlJXR0NoSG10MlRYSC1sdkUzNjIwTDU2bVNXLTRadUpQU2ZXbDJIT0U?oc=5",
+     "s": "빅터뉴스",
+     "d": "12-24 17:06"
+    },
+    {
+     "t": "[마감분석] 아주IB투자, 25.24% 급등하며 5,160원에 거래 마감",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02dVB3dGdyMmh2aVpIdkhKUDBjMHZXbWM2WTlyZVYwNlB3ZVl4MWVEa1M5NDlRX1hEYnRYaTRjbU42VlctNG9KQVZDTQ?oc=5",
+     "s": "재경일보",
+     "d": "12-24 15:47"
     }
    ],
    "mcap": 6166,
