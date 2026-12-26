@@ -184,14 +184,25 @@ def main():
     today = (dt.datetime.utcnow() + dt.timedelta(hours=9)).date()
     cands = sc.collect_candidates()
     sc.log("대상 종목 수:", len(cands))
-    all_recs = []
+    all_recs, lens, errors = [], [], 0
     for n, code in enumerate(cands, 1):
-        rows = fetch_history(code, today)
-        all_recs.extend(evaluate_stock(code, rows))
+        try:
+            rows = fetch_history(code, today)
+            lens.append(len(rows))
+            if n <= 3:
+                sc.log("  예시 %s: 받은 일수 %d, 최근일 %s" % (code, len(rows), rows[-1]["stck_bsop_date"] if rows else "-"))
+            all_recs.extend(evaluate_stock(code, rows))
+        except Exception as e:  # 한 종목에서 오류가 나도 나머지는 계속
+            errors += 1
+            if errors <= 3:
+                sc.log("  종목 %s 처리 중 오류: %s %s" % (code, type(e).__name__, str(e)[:120]))
         if n % 10 == 0:
             sc.log("진행", n, "/", len(cands))
+    if lens:
+        lens.sort()
+        sc.log("종목별 받은 일수: 최소 %d / 중앙 %d / 최대 %d (평가에는 70일 이상 필요), 오류 %d건" % (lens[0], lens[len(lens) // 2], lens[-1], errors))
     if not all_recs:
-        sc.log("평가할 데이터가 없습니다.")
+        sc.log("평가할 데이터가 없습니다. 위의 '받은 일수'와 'API 응답 오류' 줄을 알려 주세요.")
         sys.exit(1)
     result, info = summarize(all_recs)
     text = render(result, info)
