@@ -26,31 +26,11 @@ def kst_now():
 
 
 def cached_token():
-    try:
-        with open(TOKEN_FILE, encoding="utf-8") as fp:
-            d = json.load(fp)
-        exp = dt.datetime.strptime(d["expired"], "%Y-%m-%d %H:%M:%S")
-        if exp - kst_now() > dt.timedelta(minutes=30):
-            return d["token"]
-    except Exception:
-        pass
-    return None
+    return sc.cached_token()
 
 
 def issue_token():
-    # 토큰을 새로 받을 때마다 한국투자증권에서 알림톡이 오기 때문에, 캐시를 써서 최소한으로 받습니다.
-    r = requests.post(
-        sc.BASE + "/oauth2/tokenP",
-        json={"grant_type": "client_credentials", "appkey": sc.APP_KEY, "appsecret": sc.APP_SECRET},
-        timeout=20,
-    )
-    if r.status_code != 200:
-        sc.log("토큰 발급 실패. HTTP", r.status_code)
-        sys.exit(1)
-    j = r.json()
-    with open(TOKEN_FILE, "w", encoding="utf-8") as fp:
-        json.dump({"token": j["access_token"], "expired": j.get("access_token_token_expired", "")}, fp)
-    return j["access_token"]
+    return sc.issue_token()
 
 
 def load_json(path, default):
@@ -131,7 +111,7 @@ def main():
                 hist_codes.append(x["code"])
 
     started = time.time()
-    avgs, news, hist_prices = {}, {}, {}
+    avgs, news, summaries, news_key, hist_prices = {}, {}, {}, {}, {}
     i, zero_runs, fail_runs = 0, 0, 0
 
     while True:
@@ -160,8 +140,16 @@ def main():
                 n = sc.fetch_news(it.get("name", ""))
                 if n:
                     news[code] = n
+                    key = "|".join(x["t"] for x in n)
+                    if news_key.get(code) != key:  # 기사 목록이 바뀐 경우에만 요약을 새로 만듦
+                        news_key[code] = key
+                        summ = sc.summarize_news(it.get("name", ""), n)
+                        if summ:
+                            summaries[code] = summ
             if news.get(code):
                 item["news"] = news[code]
+            if summaries.get(code):
+                item["news_sum"] = summaries[code]
             out["items"][code] = item
 
         if i % 5 == 0:  # 지난 추천 종목 현재가는 5분에 한 번

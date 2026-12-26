@@ -50,8 +50,43 @@ def issue_token_full():
     sys.exit(1)
 
 
+TOKEN_FILE = ".kis_token.json"  # 저장소에는 올리지 않고 Actions 캐시에만 보관합니다
+
+
+def _kst_now():
+    return dt.datetime.utcnow() + dt.timedelta(hours=9)
+
+
+def cached_token():
+    """저장해 둔 토큰이 아직 30분 넘게 남아 있으면 그대로 씁니다."""
+    try:
+        with open(TOKEN_FILE, encoding="utf-8") as fp:
+            d = json.load(fp)
+        exp = dt.datetime.strptime(d["expired"], "%Y-%m-%d %H:%M:%S")
+        if exp - _kst_now() > dt.timedelta(minutes=30):
+            return d["token"]
+    except Exception:
+        pass
+    return None
+
+
+def issue_token():
+    """새 토큰을 받아 저장합니다. (받을 때마다 한국투자증권에서 알림톡이 오므로 꼭 필요할 때만)"""
+    j = issue_token_full()
+    try:
+        with open(TOKEN_FILE, "w", encoding="utf-8") as fp:
+            json.dump({"token": j["access_token"], "expired": j.get("access_token_token_expired", "")}, fp)
+    except Exception:
+        pass
+    return j["access_token"]
+
+
 def get_token():
-    return issue_token_full()["access_token"]
+    tok = cached_token()
+    if tok:
+        log("저장된 토큰을 사용합니다.")
+        return tok
+    return issue_token()
 
 
 def call(path, tr_id, params, retries=4):
