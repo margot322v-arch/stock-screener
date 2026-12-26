@@ -13,6 +13,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
+      - name: 토큰 캐시 불러오기
+        uses: actions/cache@v4
+        with:
+          path: .kis_token.json
+          key: kis-token-${{ github.run_id }}
+          restore-keys: kis-token-
       - name: 점수 검증
         env:
           KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
