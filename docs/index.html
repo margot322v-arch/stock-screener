@@ -160,6 +160,9 @@ function loadLive(){
 }
 function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeUrl(u){return /^https?:\/\//i.test(u)?esc(u):'#'}
+function kstNow(){ return new Date(Date.now() + 9*3600*1000); }
+function marketOpenNow(){ var k = kstNow(), wd = k.getUTCDay(), m = k.getUTCHours()*60 + k.getUTCMinutes(); return wd >= 1 && wd <= 5 && m >= 540 && m <= 945; }
+function liveIsToday(){ return !!(LIVE && LIVE.updated && LIVE.updated.slice(0,10) === kstNow().toISOString().slice(0,10)); }
 function fv(v){ if(v>=1e8) return (v/1e8).toFixed(2)+'억주'; if(v>=1e4) return (v/1e4).toLocaleString('ko-KR',{maximumFractionDigits:v>=1e6?0:1})+'만주'; return v.toLocaleString('ko-KR')+'주'; }
 function fm(m){ return m>=10000 ? (m/10000).toFixed(1)+'조' : m.toLocaleString('ko-KR')+'억'; }
 function sg(x){ return (x>=0?'+':'')+x.toFixed(1)+'%'; }
@@ -225,7 +228,7 @@ function render(){
   var d = DATA.date.split("-");
   document.getElementById("date").textContent = d[0]+"년 "+Number(d[1])+"월 "+Number(d[2])+"일 장 마감 기준" + (DATA.generated_at ? " · 종목 선정 " + DATA.generated_at.slice(5) : "");
   var lp = document.getElementById("live");
-  if(LIVE && LIVE.updated){ var ago = Math.round((Date.now() - new Date(LIVE.updated.replace(" ","T") + ":00+09:00").getTime()) / 60000); lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준" + (ago >= 0 ? " (" + (ago < 60 ? ago + "분 전" : Math.floor(ago/60) + "시간 전") + ")" : "") + (ago > 10 ? " · 시세 자동 갱신이 멈춘 것 같아요" : "") + " · 화면 확인 " + new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false}); lp.className = 'date' + (ago > 10 ? ' stale' : ''); lp.hidden = false; }
+  if(LIVE && LIVE.updated){ var ago = Math.round((Date.now() - new Date(LIVE.updated.replace(" ","T") + ":00+09:00").getTime()) / 60000); lp.textContent = "시세 " + LIVE.updated.slice(5,16) + " 기준" + (ago >= 0 ? " (" + (ago < 60 ? ago + "분 전" : Math.floor(ago/60) + "시간 전") + ")" : "") + (marketOpenNow() ? (ago > 10 ? " · 시세 자동 갱신이 멈춘 것 같아요" : "") : " · 장이 열리지 않는 시간이라 마지막 시세예요") + " · 화면 확인 " + new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false}); lp.className = 'date' + (marketOpenNow() && ago > 10 ? ' stale' : ''); lp.hidden = false; }
   var list = document.getElementById("list"); list.innerHTML = "";
   DATA.items.forEach(function(s){var r=(s.score!=null && s.pos) ? {n:s.score,label:(s.score>=80?'신호 좋음':s.score>=60?'보통':'관망'),pos:s.pos,neg:s.neg||[]} : score(s);s.score=r.n;s.label=r.label;s.pos=r.pos;s.neg=r.neg;});
   DATA.items.filter(function(s){return market==="전체"||s.market===market}).sort(function(a,b){return b.score-a.score}).forEach(function(s,idx){
@@ -245,7 +248,7 @@ function render(){
     if(s.stkf != null) fl.push('연속 순매수 외국인 <b>' + s.stkf + '일</b>, 기관 <b>' + s.stki + '일</b>');
     if(s.str5 != null) fl.push('수급 강도는 5일 순매수금(외국인+기관)이 같은 기간 거래대금의 몇 %인지를 뜻해요. 클수록 거래 대비 매수가 두드러진 거예요.');
     var flowHtml = fl.length ? '<p class="guide">' + fl.join('<br>') + '</p>' : '';
-    var volTxt = (lv ? "오늘 누적 " : "") + "거래량 " + (vv != null ? "<b>" + fv(vv) + "</b> (평균 대비 <b>" + vxx.toFixed(1) + "배</b>)" : "평균 대비 <b>" + vxx.toFixed(1) + "배</b>") + (vl != null ? " · 거래대금 <b>" + fmt(vl) + "억</b>" : "");
+    var volTxt = (lv ? (liveIsToday() ? "오늘 누적 " : "최근 거래일 ") : "") + "거래량 " + (vv != null ? "<b>" + fv(vv) + "</b> (평균 대비 <b>" + vxx.toFixed(1) + "배</b>)" : "평균 대비 <b>" + vxx.toFixed(1) + "배</b>") + (vl != null ? " · 거래대금 <b>" + fmt(vl) + "억</b>" : "");
     var mc = (lv && lv.mcap) ? lv.mcap : s.mcap, hi = (lv && lv.hi52) ? lv.hi52 : s.hi52;
     var per = (lv && lv.per) ? lv.per : s.per, pbr = (lv && lv.pbr) ? lv.pbr : s.pbr;
     var facts = [];
