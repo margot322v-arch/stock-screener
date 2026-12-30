@@ -1,137 +1,153 @@
 {
  "sample": false,
- "date": "2026-12-29",
- "generated_at": "2026-12-29 18:26",
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30 18:20",
  "items": [
   {
-   "name": "로킷헬스케어",
-   "code": "376900",
-   "market": "코스닥",
-   "price": 26200,
-   "chg": 6.7,
-   "volx": 2.8,
+   "name": "HMM",
+   "code": "011200",
+   "market": "코스피",
+   "price": 24550,
+   "chg": 3.6,
+   "volx": 1.5,
    "f": [
-    -17,
-    -4,
-    -7,
-    20,
-    24
+    26,
+    18,
+    37,
+    31,
+    42
    ],
    "i": [
+    75,
     0,
-    -1,
-    0,
-    7,
-    7
+    -20,
+    -27,
+    157
    ],
    "rsi": 61,
    "macd": "골든크로스",
-   "bb": 100,
+   "bb": 84,
    "ma": "정배열",
-   "ret5": 1.2,
-   "vol": 895677,
-   "val": 240,
+   "ret5": 3.8,
+   "vol": 1703640,
+   "val": 418,
    "vol5": [
-    418215,
-    256952,
-    313031,
-    527178,
-    895677
+    840119,
+    452379,
+    540225,
+    610701,
+    1703640
    ],
    "d5": [
-    "12/22",
     "12/23",
     "12/24",
     "12/28",
-    "12/29"
+    "12/29",
+    "12/30"
    ],
-   "ma20": 23375,
-   "f20": 17,
-   "i20": 31,
-   "str5": 4.8,
-   "vol20": 6.4,
-   "stkf": 2,
-   "stki": 3,
-   "score": 87,
+   "ma20": 23612,
+   "f20": 897,
+   "i20": 317,
+   "str5": 33.9,
+   "vol20": 2.3,
+   "stkf": 6,
+   "stki": 1,
+   "score": 86,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
     "20일로 봐도 외국인·기관이 모두 순매수",
-    "거래량이 크게 늘었음",
+    "거래량이 늘었음",
     "RSI가 과열 없이 힘을 받는 구간",
     "MACD가 상승 전환",
     "이동평균선이 상승 흐름"
    ],
-   "neg": [
-    "볼린저 상단에 붙어 있어 되돌림 가능"
-   ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.8배입니다.",
+   "neg": [],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.5배입니다.",
    "news": [
     {
-     "t": "[특징주] 로킷헬스케어, 14%대 상승하며 장중 강세",
-     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1yTUpZdHU1c0xMeG5WWm5tYnNGaHcwQnh5YmQzT0ZTRmhJOUplSHU4S0kwXzR6dXdibHFDNzVVSE9ZX1gtSDEyWFMtVQ?oc=5",
-     "s": "재경일보",
-     "d": "12-29 10:23"
+     "t": "HMM주가 상승 중",
+     "u": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBhZFcyRklHV2NpQmtkMXlsLUxiR21MN0RVNUpBS2hIdnBVSjR3OC1TUEtRLWV3NTdfMWk2aXNTZU5NTE40Zlk3NkJza0hyWDY2RnVqZ21XQ0N1eS15SHF1bWswSEIzbzBxMnRUNzNUQUFHcVJK?oc=5",
+     "s": "아시아뉴스통신",
+     "d": "12-30 09:14"
     },
     {
-     "t": "특징주, 로킷헬스케어-의료AI 테마 상승세에 11.2% ↑",
-     "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1aSnBtYlprbGUwbnV0WlJ0SWVWWVQ5cUx4bDRfVnR0VElzdlRNdG9pVjJSaUxFOTlycHA1dUdCRGcydFJWVTA4eW8xSzFLczBmLWc?oc=5",
-     "s": "매일경제 마켓",
-     "d": "12-29 10:13"
+     "t": "POSCO홀딩스 \"HMM 인수 참여 결정된 바 없어\"",
+     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9CTVJsb0pXQ3d0SHg0Ul9rLU5ENGdHeWdCbThzN2hfY05ya21jcWVveWprSlJ4Mzd0Slo3MGppaE1lRm9tZHZfMHBWOS1wZEpFWWdsZ2lJM2wxdWtlRXhuVUR4eUtOVVI0UnRv?oc=5",
+     "s": "한스경제",
+     "d": "12-29 16:36"
+    },
+    {
+     "t": "POSCO홀딩스, HMM 인수 보도 관련 검토 중 미확정 입장",
+     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpXzlYckRqWThKS3ZkQzBZNXdhREIxcGo2bFlGQk1sY2NuS1JKcjNpRkV1Z0U2aVd2dHRQOHBxcklkVnZrR3ViQ1BFcEpLY29ya0c3R3F2SEdBQy1kWTM5Mi1mcS1yOGFFZWItNGJNaGpEZw?oc=5",
+     "s": "톱스타뉴스",
+     "d": "12-29 16:24"
+    },
+    {
+     "t": "POSCO홀딩스, HMM 인수 참여 여부 미확정 조회공시 재답변",
+     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1FQzkwQ3A1dUR2bXpTb2szRTltS3VJd3dWS3VzN3hicWNYcEtDbUxJbE10ck5Qek9HVlFJUTdTNEJST2VEcG8tWVdmUi1UZUluNm1rTlZKdmpLZ0tKQ2hJdHU3UkpIX1ZoSTduWlBqaGpmSGs?oc=5",
+     "s": "데이터투자",
+     "d": "12-29 16:23"
+    },
+    {
+     "t": "해상운임 5주 연속 상승…HMM, 4분기 실적 훈풍 전망",
+     "u": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBUSEtwWHVKSTk3REhkTWtpaUt3MXZkYUo3T2lTR05nSmVudjY5azZSSG9aZGRQS1Y1azVxYzJ4XzRpclFMZF9LemNfb21WcGFwMG5xSEpEczFvQdIBVEFVX3lxTFBPal9WM0Z6WHp5bkVIbUFuZVlmcWtqcEVlaXhGOVVFejdrbGJsVHpKT0FKZmc0dUF3dXlHU25jdThLWWlJTG9XTVNnWDJhS01QSWVBVA?oc=5",
+     "s": "더팩트",
+     "d": "12-29 00:00"
     }
    ],
-   "mcap": 4592,
-   "hi52": 153800,
-   "per": -133.9,
-   "pbr": 35.47
+   "mcap": 231565,
+   "hi52": 25100,
+   "per": 12.6,
+   "pbr": 0.87
   },
   {
-   "name": "금호건설",
-   "code": "002990",
-   "market": "코스피",
-   "price": 11130,
-   "chg": 7.6,
-   "volx": 2.3,
+   "name": "JYP Ent.",
+   "code": "035900",
+   "market": "코스닥",
+   "price": 52800,
+   "chg": 8.6,
+   "volx": 3.5,
    "f": [
-    -1,
-    15,
-    -1,
-    14,
-    47
+    4,
+    3,
+    18,
+    -9,
+    31
    ],
    "i": [
-    -2,
+    2,
     -1,
-    0,
-    4,
-    6
+    23,
+    18,
+    81
    ],
-   "rsi": 63,
+   "rsi": 69,
    "macd": "골든크로스",
    "bb": 100,
    "ma": "정배열",
-   "ret5": 10.5,
-   "vol": 2072386,
-   "val": 226,
+   "ret5": 12.1,
+   "vol": 798188,
+   "val": 419,
    "vol5": [
-    457351,
-    837266,
-    421192,
-    606476,
-    2072386
+    98114,
+    75682,
+    251004,
+    149311,
+    798188
    ],
    "d5": [
-    "12/22",
     "12/23",
     "12/24",
     "12/28",
-    "12/29"
+    "12/29",
+    "12/30"
    ],
-   "ma20": 10146,
-   "f20": 109,
-   "i20": 10,
-   "str5": 17.7,
-   "vol20": 3.0,
-   "stkf": 2,
+   "ma20": 47810,
+   "f20": 209,
+   "i20": 43,
+   "str5": 24.4,
+   "vol20": 2.7,
+   "stkf": 1,
    "stki": 3,
    "score": 73,
    "pos": [
@@ -146,346 +162,358 @@
     "볼린저 상단에 붙어 있어 되돌림 가능",
     "오늘 7% 이상 올라 추격 매수 주의"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.3배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 3.5배입니다.",
    "news": [
     {
-     "t": "금호건설, 공주 천연가스발전소 계약액 581억원 늘어…최초 수주액 대비 37% 증가",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1vcmpnVzdXcWNmSVdHM1M4cUpwdnc3dFltbnc0SG5JbmhpQ2xvOFNINzF1MDcxd19wWDFhVTlEMGhfQkFNWU1VamhYZVJBX0h5aFltWlNqamVyQnM5ZkVLWjFkWkE?oc=5",
-     "s": "https://www.ppss.kr/",
-     "d": "12-28 18:32"
-    },
-    {
-     "t": "금호건설, 발전소 공사 계약금액 정정… 총 계약금액 3,072억 원",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9mNVR5dmdqbXJpWG9CMUN0eGNzMlNLWjRhUno4ODZyRVVMTjFVQzRFZVNOWWRLU3VMNVVSZWdsUlNjcVlhek84dmxXbWdYTFFubHNnM2FGTnJQenBXYU5XN2djbFJrYUdpLVZ4Mg?oc=5",
-     "s": "파이낸스투데이",
-     "d": "12-28 15:48"
-    },
-    {
-     "t": "3조7천억 규모 잠실운동장 개발 본격화⋯아이파크현대 1조·금호건설 3690억 수주",
-     "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1IMVlVX2hWNHpZc3hsTXpOamtOMVlYZHdZQ3ZraEY1RG9oT2NmamJDT3VzUEJRYjFXZkh3TUljRFhZdHg5dUVmV0dqYldST2QwUGJXTFhtQ3RuTXZra2dOb1YyX1dKbFpWc2FZbVFPMA?oc=5",
-     "s": "엠투데이",
-     "d": "12-27 14:06"
-    }
-   ],
-   "mcap": 4143,
-   "hi52": 19380,
-   "per": 6.5,
-   "pbr": 1.63
-  },
-  {
-   "name": "알테오젠",
-   "code": "196170",
-   "market": "코스닥",
-   "price": 188800,
-   "chg": 8.6,
-   "volx": 1.6,
-   "f": [
-    23,
-    99,
-    44,
-    98,
-    136
-   ],
-   "i": [
-    30,
-    17,
-    -39,
-    63,
-    176
-   ],
-   "rsi": 54,
-   "macd": "상승",
-   "bb": 81,
-   "ma": "20일선 돌파",
-   "ret5": 3.6,
-   "vol": 575333,
-   "val": 1058,
-   "vol5": [
-    240705,
-    247845,
-    263635,
-    382284,
-    575333
-   ],
-   "d5": [
-    "12/22",
-    "12/23",
-    "12/24",
-    "12/28",
-    "12/29"
-   ],
-   "ma20": 181580,
-   "f20": 1186,
-   "i20": -439,
-   "str5": 21.0,
-   "vol20": 3.5,
-   "stkf": 5,
-   "stki": 2,
-   "score": 65,
-   "pos": [
-    "외국인과 기관이 함께 사고 있음",
-    "거래량이 늘었음",
-    "RSI가 과열 없이 힘을 받는 구간",
-    "MACD 상승 유지",
-    "이동평균선이 상승 흐름"
-   ],
-   "neg": [
-    "오늘 7% 이상 올라 추격 매수 주의"
-   ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.6배입니다.",
-   "news": [
-    {
-     "t": "코스닥 '급등'...알테오젠·삼천당제약·펩트론·클로봇 '점프'",
-     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE04QnMyV2R4WXJOUU82bmNqQWlTZjB0akVad05hdlJ6RFFzazVwY3QtZ1pMUlA4ZkM1NVpCVkV0S2p2ZTd0UHNiT1d4MmZYTmVHYlpIU3pmZmN0enBrSDEtcnJKaW5NNV9BQU5rU1Y2X1HSAXNBVV95cUxQWXY2Z0VURWhxbVRLOU5rNjVCTUlfLVFLZ201RC1NTmQ4eGdhOWoxRG9ELTRhUGF2NWFnSWpORUY1c29FZnpRZUEzamJOYXB6ekZYY29Ra0pZOFhHdEVDYVdlTXhMX05fa0tXUWpFcFIwRmRz?oc=5",
-     "s": "초이스경제",
-     "d": "12-29 16:26"
-    },
-    {
-     "t": "[코스닥 기관] 알테오젠·에코프로 쓸어 담았다…안랩은 매도 1위",
-     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1TV0xWV2VZejdEQzJKRUJBMDQ2Y3BDV096X3dzM1RSMXE5VnpFeHdtS3BFbUtPZExzMEVwRU5ISlJ4c0RkaGdscjNtUmk4SHBwNkZSbkUwSGJ1dWxEc1l2TXdEZ2ZiVDA4NFFZRkRCNm4wVm8?oc=5",
-     "s": "핀포인트뉴스",
-     "d": "12-29 15:55"
-    },
-    {
-     "t": "[마감분석] 알테오젠 8.45% 상승하며 18만 8,600원 마감",
-     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9iZFJTeHJtMEdMeXZvYnZlWXN1ajk3dy1iUmg4Sk5uM1B5eFhIdUh5TG5YYmg2ZFpUcFpGZzZ4czNLdVJkX3dtZkVHZw?oc=5",
-     "s": "재경일보",
-     "d": "12-29 15:50"
-    },
-    {
-     "t": "알테오젠 18만9,700원…바이오로직스 합병기일 맞아",
-     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9SVjRUWl96VlRuUkw0cEkyRFdtVjNaa0oyek5maGVkeElNcDZURHR3d0NrNVpJekFISUpveFhWR2p3cnVhMlU4cGNqZ2VmM0xYdnd4RnZ0UWRhbVlhY2dQampHUDhEMS1ZQU1melln0gFyQVVfeXFMT1l0LXZtdmstbk93WWVJeDBYNVZCeUVxQWFtZ2Rtemtmc09OclRER0M1Wm5oSWlieThSZGdnV0YxcGQ1U0dnaFVzMU5TNUs0RXQxMFNLQTYzaFVVaVB4REJfS1dqemZOeW81cV9VV2FhNlln?oc=5",
+     "t": "JYP Ent. 5만3,100원…오후 9.26% 상승",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE05VUwySXpVZVdKMVJmSmxVdUpvajFrcUZnQjBMMXdkSU9NLW9mWGRuX0NxQW9PS2dmV2lzWGFMQ2ZfZzRkdlpZT0lJXzZZUFprQlpGYU40V0liNzd4YS1mM1plOW9ObXNERnpBOVpB0gFyQVVfeXFMTWZMNWx5dTI1YTBHNEMtOS12STNZdm12NzNKaFZvNXpKcXhWeFcwVU5qZzN0Um1mMHhuWGJBYU41cm9fb2ZZb2ZLeTB5SkxSa29WOWhoblk2LTljNzA1TDVBY0dRR0M4dUNyelNhTldwRFJR?oc=5",
      "s": "잡포스트",
-     "d": "12-29 15:00"
+     "d": "12-30 15:28"
     },
     {
-     "t": "알테오젠 자회사 합병, 연결 재무제표 변화는 제한적",
-     "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SXy1VbTVuNHo4T0JCRHRpNG1pNkJQTGJCa0wwdVJKUlIySmFWVG1rNU9zTmpuNzN1eFE5VTFpdTJyMU5uOU90bkV4STdiSjZUd2FaenVYTjhvWkZtVUFicjAxOWVnZTNjUkdV?oc=5",
-     "s": "메디파나뉴스",
-     "d": "12-29 11:00"
+     "t": "JYP Ent. 9%대 상승, 엔터주 시장 관심 집중",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsckdwMndiNTNMMVRpbXBIOGZDX1BqVFRmbmtXV3ktWkoweUd1TUpEWnByR2NQZ3VVR1dvNlhvREZpUDZXcmMzUUZJdw?oc=5",
+     "s": "재경일보",
+     "d": "12-30 10:26"
+    },
+    {
+     "t": "[장중수급포착] JYP Ent., 외국인/기관 동시 순매수… 주가 +9.26%",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE13MWJ6RE5jSlBoaU9qMnNIRUM2YjB4YjVNXzRLX2VpNHJIaG9IUjd3cWpSUVRzRkpvY3VmT0w3TzZObkF6TjBDSkVCcGRGVHNzbmdfdjNrazJGUndu?oc=5",
+     "s": "뉴스핌",
+     "d": "12-30 10:18"
+    },
+    {
+     "t": "BTS 공연 ‘글로벌 대박’ 쳤는데…엔터 4사 목표가, JYP Ent.만 올라",
+     "u": "https://www.mk.co.kr/news/stock/12211159",
+     "s": "매일경제",
+     "d": "11-17 15:22"
+    },
+    {
+     "t": "[리포트 브리핑]JYP Ent., '온 세상이 스트레이키즈' 목표가 55,000원 - 유진투자증권",
+     "u": "https://www.newspim.com/news/view/20261112001062",
+     "s": "뉴스핌",
+     "d": "11-12 06:55"
     }
    ],
-   "mcap": 131537,
-   "hi52": 529000,
-   "per": 93.2,
-   "pbr": 29.72
+   "mcap": 18761,
+   "hi52": 79800,
+   "per": 11.7,
+   "pbr": 2.82
   },
   {
-   "name": "씨에스윈드",
-   "code": "112610",
-   "market": "코스피",
-   "price": 47650,
-   "chg": 10.2,
-   "volx": 2.1,
+   "name": "에코프로비엠",
+   "code": "247540",
+   "market": "코스닥",
+   "price": 114100,
+   "chg": 9.3,
+   "volx": 2.7,
    "f": [
-    4,
-    9,
-    -1,
-    0,
-    76
+    5,
+    25,
+    34,
+    43,
+    14
    ],
    "i": [
-    -3,
-    21,
-    2,
-    11,
-    40
+    -15,
+    -44,
+    57,
+    120,
+    275
    ],
-   "rsi": 64,
+   "rsi": 67,
    "macd": "상승",
    "bb": 100,
-   "ma": "20일선 위",
-   "ret5": 13.3,
-   "vol": 523343,
-   "val": 243,
+   "ma": "정배열",
+   "ret5": 18.5,
+   "vol": 935085,
+   "val": 1051,
    "vol5": [
-    105954,
-    267781,
-    99562,
-    143200,
-    523343
+    198156,
+    205139,
+    323657,
+    448446,
+    935085
    ],
    "d5": [
-    "12/22",
     "12/23",
     "12/24",
     "12/28",
-    "12/29"
+    "12/29",
+    "12/30"
    ],
-   "ma20": 42848,
-   "f20": 146,
-   "i20": 14,
-   "str5": 31.4,
-   "vol20": 4.4,
-   "stkf": 2,
-   "stki": 4,
-   "score": 58,
+   "ma20": 97080,
+   "f20": 305,
+   "i20": 221,
+   "str5": 23.3,
+   "vol20": 4.6,
+   "stkf": 6,
+   "stki": 3,
+   "score": 70,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
     "20일로 봐도 외국인·기관이 모두 순매수",
     "거래량이 크게 늘었음",
     "RSI가 강세 구간",
-    "MACD 상승 유지"
+    "MACD 상승 유지",
+    "이동평균선이 상승 흐름"
    ],
    "neg": [
     "볼린저 상단에 붙어 있어 되돌림 가능",
-    "오늘 10% 이상 급등해 추격 매수 위험이 큼"
+    "오늘 7% 이상 올라 추격 매수 주의"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.1배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.7배입니다.",
    "news": [
     {
-     "t": "[마감분석] 씨에스윈드 4만 7,550원 마감, 9.94% 상승",
-     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1mYXpmbF8weHhrOHlTYzVUMkpuc3hIWlZTNTZzR3lzM0xPd0dfM0hfc0VLb0YxSnc4VlVIdjBoWUp0S3hNb1VEaGYtVQ?oc=5",
+     "t": "에코프로비엠 10조 계약 1.5조로 뚝…SK온 납품 84% 줄었다",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uYnp4c3hEQV9lTElYOGxxaHpoMWdOSGhHN0FmbHZPVk9nRlpnNHlXLWdHYVppSXBjT3lhZUZzLUphRVBqLXhXaktHMDVLS2dkTTR3U2xvUHkzMTlKM25JX2NBT2lKOEdwd1BWNEpGb1U?oc=5",
+     "s": "리드경제",
+     "d": "12-30 17:47"
+    },
+    {
+     "t": "에코프로비엠, SK이노베이션 양극재 공급계약 10조원→1조5850억원 정정…약 84.3% 감소",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NQ0NhcXhWTzUwb0ZMaUpVdl96Nkc3VGY3cDRkdGx5ejhWOWVzZDNpS2I3SjVDb2o2eVY2TVI5Vm1vek9naE5RdzlxNVN4MGZqRkdEai03VEtMaXRvZ0dvdzc4eVZicHk5?oc=5",
+     "s": "CBC뉴스",
+     "d": "12-30 16:34"
+    },
+    {
+     "t": "코스닥 '급등'...삼천당제약·에코프로비엠·지니언스 '껑충'",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5nYmg2YWJ1SVV1RF9YcmM5cFFvMXNmV2ROUy14a3NiazFXcm1iYVVaU1JuMGFnd3pOQ3RxejVhM2NfUi1tTENfRXRHQkZ1akVfZWFDaUNVZkhwcXdiMXBIcXN3c281STllZzhDUTFfaS3SAXNBVV95cUxPZ1N3aFkwOVMtYmJqVmFjV051ZHZqMW9GZkVBTi1yYzNaMGdPTkVlNjRiUXVoNWczOVhzQko4RmtjVFpmX0VkTXVsTXNGaWFjdFNpMVgyZmhHaGtWUW54R0FVVWQ3X2s0YWp5OUVjc1M1ckJJ?oc=5",
+     "s": "초이스경제",
+     "d": "12-30 16:25"
+    },
+    {
+     "t": "에코프로비엠, 공급계약액 10조1,102억에서 1조5,850억으로 정정… SK이노 계약",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIYnAxVjlYTThRdW9LRm1lU3FDRlZka2phcHM3V3pZckRvMlRWVTk4SkRzbm13Sl9iMWFFcERMZ2tUUHU1U2NTZENna0tTQ1lCSHlJaExUaVFWQUd6dHRlMTNoNWd6dGhPbXQwUw?oc=5",
+     "s": "파이낸스투데이",
+     "d": "12-30 16:23"
+    },
+    {
+     "t": "에코프로비엠 9.96% 급등하며 11만 4800원 마감",
+     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBUV1RlTHhTTm9MWHd6R0ljY3pfZkZiQ3RKX2xoR21heUV6OVNrM0VIaVJRZUd1NTFCV29rbm1WbVduWGVsNXhfVHF2aw?oc=5",
      "s": "재경일보",
-     "d": "12-29 15:55"
-    },
-    {
-     "t": "[특징주] 씨에스윈드, 미국·독일서 풍력발전 공급계약 2건 수주",
-     "u": "https://www.newstnt.com/news/articleView.html?idxno=735545",
-     "s": "뉴스티앤티",
-     "d": "12-23 23:45"
-    },
-    {
-     "t": "[공시 Pick] 씨에스윈드, 미국 찍고 독일까지…잇단 수주에 ‘훈풍’",
-     "u": "https://www.news2day.co.kr/article/20261223500189",
-     "s": "뉴스투데이",
-     "d": "12-23 14:51"
-    },
-    {
-     "t": "[리포트 브리핑]씨에스윈드, '실적 추이 및 전망' 목표가 71,000원 - 삼성증권",
-     "u": "https://www.newspim.com/news/view/20261209000273",
-     "s": "뉴스핌",
-     "d": "12-09 01:26"
-    },
-    {
-     "t": "씨에스윈드, `NDR 후기: 이제는 긍정적 변화에 집중` 증권사 발표에 강세",
-     "u": "https://www.mk.co.kr/news/stock/12217122",
-     "s": "매일경제",
-     "d": "11-24 16:27"
+     "d": "12-30 15:49"
     }
    ],
-   "mcap": 20095,
-   "hi52": 79400,
-   "per": 57.9,
-   "pbr": 1.71
+   "mcap": 122814,
+   "hi52": 260000,
+   "per": 287.9,
+   "pbr": 6.55
   },
   {
-   "name": "스피어",
-   "code": "347700",
+   "name": "에코프로",
+   "code": "086520",
    "market": "코스닥",
-   "price": 31550,
-   "chg": 23.2,
-   "volx": 3.0,
+   "price": 78800,
+   "chg": 7.1,
+   "volx": 2.5,
    "f": [
-    -35,
-    -1,
-    -82,
-    28,
-    152
+    -63,
+    -47,
+    48,
+    170,
+    158
    ],
    "i": [
-    40,
-    67,
-    13,
-    8,
-    109
+    -13,
+    -72,
+    44,
+    137,
+    194
    ],
-   "rsi": 70,
+   "rsi": 60,
    "macd": "골든크로스",
    "bb": 100,
-   "ma": "정배열",
-   "ret5": 17.7,
-   "vol": 4469952,
-   "val": 1327,
+   "ma": "20일선 돌파",
+   "ret5": 10.2,
+   "vol": 1414561,
+   "val": 1098,
    "vol5": [
-    1271207,
-    2197644,
-    1465645,
-    1650981,
-    4469952
+    395861,
+    443544,
+    433874,
+    712802,
+    1414561
    ],
    "d5": [
-    "12/22",
     "12/23",
     "12/24",
     "12/28",
-    "12/29"
+    "12/29",
+    "12/30"
    ],
-   "ma20": 25700,
-   "f20": 44,
-   "i20": 781,
-   "str5": 9.6,
-   "vol20": 7.1,
-   "stkf": 2,
-   "stki": 5,
-   "score": 52,
+   "ma20": 72235,
+   "f20": 412,
+   "i20": -154,
+   "str5": 22.3,
+   "vol20": 4.0,
+   "stkf": 3,
+   "stki": 3,
+   "score": 69,
    "pos": [
     "외국인과 기관이 함께 사고 있음",
-    "20일로 봐도 외국인·기관이 모두 순매수",
     "거래량이 크게 늘었음",
+    "RSI가 과열 없이 힘을 받는 구간",
     "MACD가 상승 전환",
     "이동평균선이 상승 흐름"
    ],
    "neg": [
-    "RSI가 높아 단기 과열",
     "볼린저 상단에 붙어 있어 되돌림 가능",
-    "오늘 15% 이상 급등해 추격 매수 위험이 큼"
+    "오늘 7% 이상 올라 추격 매수 주의"
    ],
-   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 3.0배입니다.",
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 2.5배입니다.",
    "news": [
     {
-     "t": "스피어, 특수합금 공급계약 18억 원으로 정정… 종료일 2027년 2월22일로 변경",
-     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1tX3NvdXpUanlpQUZFVUdHbkxnOGJqVkdpVnZ1TzN4SGtuTDBreGRFSUtxbERuOXdqZ3YwY2FMN1pqSTVLZ09CSnk0M05aaURFZTZSZ2xxaHBtVkg5TjVueE84bVloUzdDU1Ytaw?oc=5",
+     "t": "에코프로비엠 10조 계약 1.5조로 뚝…SK온 납품 84% 줄었다",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uYnp4c3hEQV9lTElYOGxxaHpoMWdOSGhHN0FmbHZPVk9nRlpnNHlXLWdHYVppSXBjT3lhZUZzLUphRVBqLXhXaktHMDVLS2dkTTR3U2xvUHkzMTlKM25JX2NBT2lKOEdwd1BWNEpGb1U?oc=5",
+     "s": "리드경제",
+     "d": "12-30 17:47"
+    },
+    {
+     "t": "에코프로비엠, SK이노베이션 양극재 공급계약 10조원→1조5850억원 정정…약 84.3% 감소",
+     "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1NQ0NhcXhWTzUwb0ZMaUpVdl96Nkc3VGY3cDRkdGx5ejhWOWVzZDNpS2I3SjVDb2o2eVY2TVI5Vm1vek9naE5RdzlxNVN4MGZqRkdEai03VEtMaXRvZ0dvdzc4eVZicHk5?oc=5",
+     "s": "CBC뉴스",
+     "d": "12-30 16:34"
+    },
+    {
+     "t": "코스닥 '급등'...삼천당제약·에코프로비엠·지니언스 '껑충'",
+     "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5nYmg2YWJ1SVV1RF9YcmM5cFFvMXNmV2ROUy14a3NiazFXcm1iYVVaU1JuMGFnd3pOQ3RxejVhM2NfUi1tTENfRXRHQkZ1akVfZWFDaUNVZkhwcXdiMXBIcXN3c281STllZzhDUTFfaS3SAXNBVV95cUxPZ1N3aFkwOVMtYmJqVmFjV051ZHZqMW9GZkVBTi1yYzNaMGdPTkVlNjRiUXVoNWczOVhzQko4RmtjVFpmX0VkTXVsTXNGaWFjdFNpMVgyZmhHaGtWUW54R0FVVWQ3X2s0YWp5OUVjc1M1ckJJ?oc=5",
+     "s": "초이스경제",
+     "d": "12-30 16:25"
+    },
+    {
+     "t": "에코프로비엠, 공급계약액 10조1,102억에서 1조5,850억으로 정정… SK이노 계약",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBIYnAxVjlYTThRdW9LRm1lU3FDRlZka2phcHM3V3pZckRvMlRWVTk4SkRzbm13Sl9iMWFFcERMZ2tUUHU1U2NTZENna0tTQ1lCSHlJaExUaVFWQUd6dHRlMTNoNWd6dGhPbXQwUw?oc=5",
      "s": "파이낸스투데이",
-     "d": "12-29 16:22"
+     "d": "12-30 16:23"
     },
     {
-     "t": "[마감분석] 스피어, 특별한 공시 없이 22%대 급등 마감",
-     "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1wVXUtd3F0VzhBSllvcm9Fb3JPOFVqWk01ZmQwWnVUMFFHdGRYdFlHVVNmTGpLOXZDY3dLSHBqbVEzT1dXV3FfVTgxaw?oc=5",
-     "s": "재경일보",
-     "d": "12-29 15:48"
-    },
-    {
-     "t": "스피어, 3만원대 진입…특수합금 공급 계약 공개",
-     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9kdUhyTVI1V3Q1ZUExelNmQllsb1hqZWpJTDdZd3BMdC1IXzR2ejRHQkFUVXdhT2c3Q3J5Zm91VDZyMjFkTklEdkFSLTQwZTBHc0d5VkVvTHJ0M29tTTRmcmJIUl9MdWluSmRlNXln0gFyQVVfeXFMTm9ab3RXR04yQzZjYmdkQzEzUjYzSkRlTDVvVGxsaVdHWFBaZTBXc19nT1ZfaXpUZkZnQjNNd0hYUTlGQ0FaZ3V6T2hoc0Z0YjhHRU9ZTzJtZjZ1UXNwNVN1ZUhkcmdLSG1FSDQwZEJ4ZFJB?oc=5",
-     "s": "잡포스트",
-     "d": "12-29 15:03"
-    },
-    {
-     "t": "스피어 주가 21% 급등…우주항공주 강세 속 특수합금 수주와 현금흐름 주목",
-     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE1DRmNHeTM2Z2dtdTRVZDBMZENLcFFWREplMUFHY0VUOS1SSlhzUnJQYWlWem5td3Y0Zjg4Z2xLdVlVZHk1Z01KZzhpem5Sb1JEbWxhU3RQdGNjc01GMjZrSkdmc1NmMGNNdkM1T3N1MTdzQQ?oc=5",
-     "s": "톱스타뉴스",
-     "d": "12-29 14:01"
-    },
-    {
-     "t": "[특징주] 외국인 '서진시스템·스피어', 기관 '삼성전자·지아이이노베이션' 순매수",
-     "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1rTGtFUEhfZTdQa1BzMVFDU1loMFhVV2ZwN20zdlBZZWhXVHlELTlPaGtPSFZpN0ZMNlZocHU2SEVSVTdHUDZMWTNqT1c2RGgwTmVYQXhhRlFXZnUxaGdRajBkM0cwZTgzVnc?oc=5",
-     "s": "뉴스티앤티",
-     "d": "12-29 12:04"
+     "t": "에코프로머티, 폐장일 18.42% 급등…이틀간 주가 34% 상승",
+     "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5EcDE0dWxwX3lLdE1oNm5kZjA1YlpZczNxM3p1ckM4cGFPWkVmTDhxQXk0c196VG9DWnp6dTE5UWtIWXdTVkp5d3l6Z2NTd1QzT2lGRFVmbnBtTGl0aTlCRGhkcFN4QkU?oc=5",
+     "s": "제민일보",
+     "d": "12-30 16:20"
     }
    ],
-   "mcap": 16264,
-   "hi52": 57300,
-   "per": 6310.0,
-   "pbr": 21.26
+   "mcap": 106856,
+   "hi52": 190000,
+   "per": -71.3,
+   "pbr": 5.4
+  },
+  {
+   "name": "KCC",
+   "code": "002380",
+   "market": "코스피",
+   "price": 448500,
+   "chg": -0.8,
+   "volx": 1.7,
+   "f": [
+    36,
+    -23,
+    11,
+    -4,
+    41
+   ],
+   "i": [
+    16,
+    43,
+    52,
+    5,
+    59
+   ],
+   "rsi": 57,
+   "macd": "약화",
+   "bb": 58,
+   "ma": "정배열",
+   "ret5": -0.3,
+   "vol": 38739,
+   "val": 172,
+   "vol5": [
+    30363,
+    21197,
+    30040,
+    17814,
+    38739
+   ],
+   "d5": [
+    "12/23",
+    "12/24",
+    "12/28",
+    "12/29",
+    "12/30"
+   ],
+   "ma20": 438675,
+   "f20": -56,
+   "i20": 439,
+   "str5": 37.6,
+   "vol20": 4.0,
+   "stkf": 1,
+   "stki": 5,
+   "score": 68,
+   "pos": [
+    "외국인과 기관이 함께 사고 있음",
+    "거래량이 늘었음",
+    "RSI가 과열 없이 힘을 받는 구간",
+    "볼린저 상단까지 여유가 있음",
+    "이동평균선이 상승 흐름"
+   ],
+   "neg": [
+    "MACD 상승 힘이 약해지는 중"
+   ],
+   "why": "외국인·기관의 5일 누적 수급이 모두 순매수이고 오늘 거래량이 20일 평균의 1.7배입니다.",
+   "news": [
+    {
+     "t": "정재림 전무, KCC 주식 50주 ↑…지분율 1.10%",
+     "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SYU1ScTkyTVpsQ25maFpLbUFOb0NmZzYwZTdFSXBReVljZ3BPejZPWnJLaHBCRUhKQlJIZWdUOWt6d3dfN3B2WjBzOTZmaTB5V1RObkhrZXEtd3k3RzZsU3hMNEVyckVQT2NRMUhmYUhNUQ?oc=5",
+     "s": "데이터투자",
+     "d": "12-30 15:17"
+    },
+    {
+     "t": "KCC건설, 세종~안성 고속도로 공사 계약금 7년 새 808억원 늘었다",
+     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9KRmFiWW52MjFzaVY2SVUyU3l4MHB6RktkS2YwQVI2WkZHVDlVMjdUVWJ0RWQtcjNNUzVqR3Z5ZVdxWlAzSnVNaXRnMk92SW5KTkdCblZ4RTNCTUhiWXpiZVB4VE4?oc=5",
+     "s": "https://www.ppss.kr/",
+     "d": "12-29 17:27"
+    },
+    {
+     "t": "KCC건설, 공사 계약금액 정정…1,299억 원에서 1,306억 원으로",
+     "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE50V291UlF4bnNWTHJRMnRiUVJQR2haSUk3bWZGdUlMWkVMdjcySnozNFRfdFd0cmxRYnJJaVI1dnJjSnpnd3FsU3ItRy1hQWpLV3poeVlMZFR1WHBzSnJzMDU5MGptQTVXUnVhcg?oc=5",
+     "s": "파이낸스투데이",
+     "d": "12-29 16:58"
+    },
+    {
+     "t": "현재훈 이사, KCC글라스 주식 3434주 ↓…지분율 0.00%",
+     "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5uLUtCWVktbWJ5dVBTdlBSOXhYRi1vSVBiZHQzdW9VQi1KcmlhWmdDVEhTbXVzYnpVb0JIZm1aTDNiLU9iODM0VUxWQllPZDA2akJzaXF0S2k0d21vSkYwNnpyM0hlOWhvdGQwSF9VcjZVbHM?oc=5",
+     "s": "데이터투자",
+     "d": "12-29 16:30"
+    },
+    {
+     "t": "KCC, 소재·선박 도료 3개 품목, ‘2026 세계일류상품’ 선정",
+     "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xTEtUeHZFNEZEYlR6d0pabzhyREtqM0tVZmxfQzA1Yk42aS05ZWJ6RG1UelpWRm54czB0dTNsbGF2LWpNbWJnTUpQcUlVUHVab0VMbC1QR3VsZnVYbzdMWXRFTHJrM0Yyd0tLNzR3?oc=5",
+     "s": "유리건장",
+     "d": "12-29 15:37"
+    }
+   ],
+   "mcap": 37222,
+   "hi52": 692000,
+   "per": 2.6,
+   "pbr": 0.42
   }
  ],
  "market": {
   "코스피": {
-   "close": 5238.44,
-   "gap20": 0.3,
-   "chg": 1.9,
-   "ret5": -1.0,
-   "above": true,
-   "date": "20261229"
+   "close": 5177.8,
+   "gap20": -0.7,
+   "chg": -1.2,
+   "ret5": 0.1,
+   "above": false,
+   "date": "20261230"
   },
   "코스닥": {
-   "close": 761.8,
-   "gap20": 3.6,
-   "chg": 3.3,
-   "ret5": 0.3,
+   "close": 779.11,
+   "gap20": 5.6,
+   "chg": 2.3,
+   "ret5": 4.7,
    "above": true,
-   "date": "20261229"
+   "date": "20261230"
   }
  }
 }
